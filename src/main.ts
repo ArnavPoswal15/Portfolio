@@ -3,6 +3,7 @@ import { initHeroParticles } from './hero-particles';
 import { initInteractions } from './interactions';
 import { initPrefetch } from './prefetch';
 import { initCopyEmail } from './ui/copy-email';
+import { initWorkWallet } from './work-wallet';
 
 document.querySelectorAll('[data-split]').forEach((el) => {
   const text = el.textContent?.trim() ?? '';
@@ -13,6 +14,7 @@ document.querySelectorAll('[data-split]').forEach((el) => {
 });
 
 initInteractions();
+initWorkWallet();
 initAnimations();
 initHeroParticles();
 initPrefetch();
