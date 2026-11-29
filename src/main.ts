@@ -1,4 +1,5 @@
 import { initAnimations } from './animations';
+import { initHeroParticles } from './hero-particles';
 import { initInteractions } from './interactions';
 import { initPrefetch } from './prefetch';
 import { initCopyEmail } from './ui/copy-email';
@@ -15,5 +16,6 @@ document.querySelectorAll('[data-split]').forEach((el) => {
 initInteractions();
 initWorkWallet();
 initAnimations();
+initHeroParticles();
 initPrefetch();
 initCopyEmail();
