@@ -9,3 +9,5 @@ html.land-on-work .hero{visibility:hidden}
 .cta{display:flex;gap:28px;justify-content:center;align-items:center;margin-top:36px;flex-wrap:wrap}
 .pill{background:var(--blue);color:#fff;padding:12px 24px;border-radius:980px;font-size:17px;transition:opacity .3s var(--ease),transform .35s var(--ease)}
 .pill:hover{opacity:.88}
+.hero h1{position:relative}
+.hero-particles{position:absolute;left:0;top:0;pointer-events:none}
