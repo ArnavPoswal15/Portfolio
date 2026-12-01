@@ -110,8 +110,6 @@ function renderWorkWallet() {
       const cover = walletCoverSvg[entry.slug] ?? '';
       return `      <a class="card ${w.colorway}" style="--i:${i}" href="${entry.href}" data-work-tile="${entry.slug}" data-i="${i}"><div class="face">
         <div class="top">
-          <div class="brand"><span class="mark">${escapeHtml(w.markLetter)}</span>
-            <span class="ttl"><span class="name">${escapeHtml(entry.title)}</span><span class="sub">•••• ${w.cardSuffix} · ${escapeHtml(w.categoryLabel)}</span></span></div>
           ${NFC_ICON}
         </div>
         <div class="body">
@@ -123,6 +121,10 @@ function renderWorkWallet() {
             <div class="cover">${cover}</div>
             <span class="open more">View project</span>
           </div>
+        </div>
+        <div class="foot">
+          <span class="name">${escapeHtml(entry.title)}</span>
+          <span class="sub">•••• ${w.cardSuffix} · ${escapeHtml(w.categoryLabel)}</span>
         </div>
       </div></a>`;
     })
@@ -138,53 +140,67 @@ ${cards}
   </div>`;
 }
 
-function renderAbout() {
-  return site.about.cards
-    .map((card) => {
-      if ('skills' in card) {
-        return `<article class="about-card">
-        <p class="about-kicker">${escapeHtml(card.kicker)}</p>
-        <dl class="about-skill-spec">
-${card.skills
-  .map(
-    (s) => `          <div>
-            <dt>${escapeHtml(s.term)}</dt>
-            <dd>${escapeHtml(s.detail)}</dd>
+function renderAboutAccordionBody(row) {
+  if (row.kind === 'skills') {
+    return row.groups
+      .map(
+        (g) => `          <div class="acc-sk">
+            <div class="acc-k">${escapeHtml(g.term)}</div>
+            <div class="acc-chips">${g.chips
+              .map((c) => `<span>${escapeHtml(c)}</span>`)
+              .join('')}</div>
           </div>`,
-  )
-  .join('\n')}
-        </dl>
-      </article>`;
-      }
-      if ('figures' in card && card.figures) {
-        return `<article class="about-card">
-        <p class="about-kicker">${escapeHtml(card.kicker)}</p>
-        <p class="about-lead">${escapeHtml(card.lead)}</p>
-        <ul class="about-figures" aria-label="Selected impact">
-${card.figures
-  .map(
-    (f) => `          <li>
-            <p class="about-figure-val">${escapeHtml(f.value)}</p>
-            <p class="about-figure-cap">${escapeHtml(f.caption)}</p>
-          </li>`,
-  )
-  .join('\n')}
-        </ul>
-        <p class="about-body">${escapeHtml(card.body)}</p>
-      </article>`;
-      }
-      const figureBlock =
-        'figureValue' in card && card.figureValue
-          ? `\n        <p class="about-figure-val about-figure-val--tight">${escapeHtml(card.figureValue)}</p>
-        <p class="about-figure-cap">${escapeHtml(card.figureCaption ?? '')}</p>`
-          : '';
-      return `<article class="about-card">
-        <p class="about-kicker">${escapeHtml(card.kicker)}</p>
-        <p class="about-lead">${escapeHtml(card.lead)}</p>${figureBlock}
-        <p class="about-body">${escapeHtml(card.body)}</p>
-      </article>`;
+      )
+      .join('\n');
+  }
+  if (row.kind === 'experience') {
+    const stats = row.figures
+      .map(
+        (f) => `            <div>
+              <div class="acc-num">${escapeHtml(f.value)}</div>
+              <div class="acc-lab">${escapeHtml(f.caption)}</div>
+            </div>`,
+      )
+      .join('\n');
+    return `          <h3>${escapeHtml(row.headline)}</h3>
+          <div class="acc-stats" aria-label="Selected impact">
+${stats}
+          </div>
+          <p>${escapeHtml(row.body)}</p>`;
+  }
+  const figureBlock =
+    row.figureValue != null && row.figureValue !== ''
+      ? `
+          <div class="acc-num">${escapeHtml(row.figureValue)}</div>
+          <div class="acc-lab acc-lab--tight">${escapeHtml(row.figureCaption ?? '')}</div>`
+      : '';
+  return `          <h3>${escapeHtml(row.headline)}</h3>${figureBlock}
+          <p>${escapeHtml(row.body)}</p>`;
+}
+
+function renderAbout() {
+  const rows = site.about.accordion
+    .map((row) => {
+      const panelId = `acc-${row.id}`;
+      const open = Boolean(row.defaultOpen);
+      return `    <div class="acc-row">
+      <button type="button" class="acc-head" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${panelId}">
+        <span class="acc-name">${escapeHtml(row.name)}</span>
+        <span class="acc-hint">${escapeHtml(row.hint)}</span>
+        <span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-panel" id="${panelId}" role="region">
+        <div class="acc-clip"><div class="acc-body">
+${renderAboutAccordionBody(row)}
+        </div></div>
+      </div>
+    </div>`;
     })
-    .join('\n\n      ');
+    .join('\n\n');
+
+  return `<div class="acc">
+${rows}
+  </div>`;
 }
 
 function renderHomeMain() {
@@ -219,10 +235,23 @@ function renderHomeMain() {
 
 <section class="about" id="about">
   <div class="wrap">
-    <h2>${escapeHtml(site.about.heading)}</h2>
-    <div class="about-grid">
-      ${renderAbout()}
-    </div>
+    ${
+      site.about.portrait
+        ? `<div class="about-intro">
+      <img
+        class="about-portrait"
+        src="${escapeHtml(site.about.portrait.src)}"
+        alt="${escapeHtml(site.about.portrait.alt)}"
+        width="${site.about.portrait.width}"
+        height="${site.about.portrait.height}"
+        loading="lazy"
+        decoding="async"
+      />
+      <h2>${escapeHtml(site.about.heading)}</h2>
+    </div>`
+        : `<h2>${escapeHtml(site.about.heading)}</h2>`
+    }
+    ${renderAbout()}
   </div>
 </section>
 
