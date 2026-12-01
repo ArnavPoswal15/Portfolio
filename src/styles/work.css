@@ -61,22 +61,18 @@
 .work .face::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
   background:radial-gradient(200px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.15),transparent 65%)}
 .work .card.on .face::after{opacity:1}
-.work .top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative}
-.work .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.work .mark{
-  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
-  background:var(--chip);font-weight:700;font-size:16px;color:var(--chipink,#fff);
-  box-shadow:0 1px 0 rgba(255,255,255,.3) inset
-}
-.work .ttl{display:flex;flex-direction:column;gap:2px;min-width:0}
-.work .name{font-size:19px;font-weight:650;letter-spacing:-.015em;white-space:nowrap;line-height:1.1}
-.work .sub{font-size:11px;letter-spacing:.06em;opacity:.72;white-space:nowrap;font-variant-numeric:tabular-nums}
+.work .top{display:flex;align-items:center;justify-content:flex-end;gap:12px;position:relative}
 .work .nfc{opacity:.8;flex:none}
 .work .body{
-  margin-top:auto;position:relative;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;
+  flex:1;position:relative;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;
   opacity:0;transform:translateY(10px);transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.25,1)
 }
 .work .card.on .body{opacity:1;transform:none;transition-delay:.04s}
+.work .foot{
+  margin-top:auto;position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;padding-top:12px
+}
+.work .foot .name{font-size:17px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;line-height:1.1}
+.work .foot .sub{font-size:11px;letter-spacing:.05em;opacity:.72;white-space:nowrap;font-variant-numeric:tabular-nums}
 .work .info{min-width:0}
 .work .desc{font-size:13.5px;line-height:1.4;margin:0 0 10px;opacity:.93}
 .work .tags{display:flex;gap:6px;flex-wrap:wrap}

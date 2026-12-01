@@ -1,3 +1,4 @@
+import { initAboutAccordion } from './about-accordion';
 import { initAnimations } from './animations';
 import { initHeroParticles } from './hero-particles';
 import { initInteractions } from './interactions';
@@ -14,6 +15,7 @@ document.querySelectorAll('[data-split]').forEach((el) => {
 });
 
 initInteractions();
+initAboutAccordion();
 initWorkWallet();
 initAnimations();
 initHeroParticles();
