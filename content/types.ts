@@ -16,7 +16,10 @@ export type SiteConfig = {
   workSection: { heading: string; lead: string };
   about: {
     heading: string;
-    cards: AboutCard[];
+    /** Optional headshot shown above the About heading. */
+    portrait?: { src: string; alt: string; width: number; height: number };
+    /** Accordion rows (Experience, Skills, Education, Community). */
+    accordion: AboutAccordionRow[];
   };
   contact: {
     heading: string;
@@ -30,26 +33,47 @@ export type SiteConfig = {
   clarityProjectId?: string;
 };
 
-export type AboutCard =
-  | {
-      kicker: string;
-      lead: string;
-      figures?: { value: string; caption: string }[];
+export type AboutAccordionRowBase = {
+  /** Stable id for aria-controls / panel id (e.g. `exp`). */
+  id: string;
+  name: string;
+  hint: string;
+  /** When true, row starts expanded (Experience by default). */
+  defaultOpen?: boolean;
+};
+
+export type AboutAccordionRow =
+  | (AboutAccordionRowBase & {
+      kind: 'experience';
+      headline: string;
+      figures: { value: string; caption: string }[];
       body: string;
-    }
-  | {
-      kicker: string;
-      skills: { term: string; detail: string }[];
-    }
-  | {
-      kicker: string;
-      lead: string;
+    })
+  | (AboutAccordionRowBase & {
+      kind: 'skills';
+      groups: { term: string; chips: string[] }[];
+    })
+  | (AboutAccordionRowBase & {
+      kind: 'prose';
+      headline: string;
       figureValue?: string;
       figureCaption?: string;
       body: string;
-    };
+    });
 
 export type WorkTileVariant = 't1' | 't2' | 't3' | 't4';
+
+export type WalletColorway = 'c-graphite' | 'c-blue' | 'c-red' | 'c-titanium';
+
+export type WorkWalletMeta = {
+  listLine: string;
+  cardDesc: string;
+  tags: string[];
+  categoryLabel: string;
+  markLetter: string;
+  colorway: WalletColorway;
+  cardSuffix: string;
+};
 
 export type WorkEntry =
   | {
@@ -61,9 +85,7 @@ export type WorkEntry =
       tileVariant: WorkTileVariant;
       viewTransitionName: string;
       scrollTargetTile: string;
-      stmt?: string;
-      note?: string;
-      decorative?: 'eye';
+      wallet: WorkWalletMeta;
     }
   | {
       kind: 'static';

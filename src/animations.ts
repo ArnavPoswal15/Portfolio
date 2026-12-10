@@ -1,24 +1,17 @@
-import { eyeBlinkScrollTrigger } from './animations.config';
 import { bindNavChromeToLenis } from './interactions';
 import {
   afterPageReveal,
-  getWorkTileElement,
   initScrollRestore,
   shouldSkipHomeIntro,
   WORK_NAV_OFFSET,
   WORK_SCROLL_Y_KEY,
   yForScrollAnchor,
-  type WorkTileId,
+  yForWorkTitle,
 } from './scroll-restore';
 
-function realignWorkScroll(
-  scrollTo: (y: number) => void,
-  tileId?: WorkTileId,
-): void {
-  const target =
-    (tileId && getWorkTileElement(tileId)) || document.getElementById('work');
-  if (!(target instanceof HTMLElement)) return;
-  scrollTo(yForScrollAnchor(target));
+function realignWorkScroll(scrollTo: (y: number) => void): void {
+  const y = yForWorkTitle();
+  if (y !== null) scrollTo(Math.max(0, y));
 }
 
 async function mountScrollTriggers(
@@ -55,37 +48,6 @@ async function mountScrollTriggers(
     },
   );
 
-  gsap.fromTo(
-    '.grid a.tile',
-    { scale: 0.94, borderRadius: 40 },
-    {
-      scale: 1,
-      borderRadius: 28,
-      ease: 'none',
-      stagger: 0.08,
-      scrollTrigger: {
-        trigger: '.grid',
-        start: 'top 88%',
-        end: 'top 45%',
-        scrub: 0.4,
-      },
-    },
-  );
-
-  const eye = eyeBlinkScrollTrigger();
-  if (eye) {
-    gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: eye.tileSelector,
-          start: 'top 65%',
-          end: 'bottom 15%',
-          scrub: true,
-        },
-      })
-      .to(eye.eyeSelector, { scaleY: 0.06, ease: 'none' })
-      .to(eye.eyeSelector, { scaleY: 1, ease: 'none' });
-  }
 }
 
 async function mountMotion(pageRevealDone: boolean): Promise<void> {
@@ -139,12 +101,11 @@ async function mountMotion(pageRevealDone: boolean): Promise<void> {
     {
       pageRevealDone,
       onRestoreComplete: skipIntro
-        ? ({ tileId }) => {
+        ? () => {
             void mountScrollTriggers(gsap, ScrollTrigger).then(() => {
               ScrollTrigger.refresh();
-              realignWorkScroll(
-                (y) => lenis.scrollTo(y, { immediate: true, force: true }),
-                tileId,
+              realignWorkScroll((y) =>
+                lenis.scrollTo(y, { immediate: true, force: true }),
               );
             });
           }

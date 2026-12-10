@@ -21,14 +21,24 @@ export const site: SiteConfig = {
     'Good infrastructure is invisible. Nobody notices the pipeline that never drops a log, or the checkout that never oversells. I build the things people only notice when they are missing.',
   workSection: {
     heading: 'Selected work.',
-    lead: 'Three projects, from a distributed order platform to computer vision.',
+    lead: 'Four projects, from a distributed order platform to computer vision.',
   },
   about: {
     heading: 'About.',
-    cards: [
+    portrait: {
+      src: 'arnav-portrait.jpg',
+      alt: 'Portrait of Arnav Poswal',
+      width: 800,
+      height: 800,
+    },
+    accordion: [
       {
-        kicker: 'Experience',
-        lead: 'Software developer at Birbals since March 2025.',
+        id: 'exp',
+        name: 'Experience',
+        hint: 'Software developer · 2025',
+        defaultOpen: true,
+        kind: 'experience',
+        headline: 'Software developer since March 2025.',
         figures: [
           { value: '20 GB', caption: 'logs a day · 18 services' },
           { value: '70%', caption: 'fewer manual uploads' },
@@ -36,24 +46,49 @@ export const site: SiteConfig = {
         body: 'Most of my week is backend work—REST APIs and the services behind them—on a vehicle-management platform and a pet-health product. I ship RAG and agent features there too when the product needs them. Built our ELK logging pipeline and, with one teammate, moved company CI from Jenkins to GitHub Actions.',
       },
       {
-        kicker: 'Skills',
-        skills: [
-          { term: 'Languages', detail: 'Java · TypeScript · Python · SQL' },
-          { term: 'Backend', detail: 'Spring Boot · Node.js · Kafka · PostgreSQL · Redis' },
-          { term: 'AI', detail: 'RAG · LangChain · LangGraph · LlamaIndex · Anthropic · OpenAI' },
-          { term: 'Cloud & DevOps', detail: 'AWS · Docker · GitHub Actions · ELK · Grafana' },
+        id: 'skills',
+        name: 'Skills',
+        hint: 'Languages, backend, AI, cloud',
+        kind: 'skills',
+        groups: [
+          { term: 'Languages', chips: ['Java', 'TypeScript', 'Python', 'SQL'] },
+          {
+            term: 'Backend',
+            chips: ['Spring Boot', 'Node.js', 'Kafka', 'PostgreSQL', 'Redis'],
+          },
+          {
+            term: 'AI',
+            chips: [
+              'RAG',
+              'LangChain',
+              'LangGraph',
+              'LlamaIndex',
+              'Anthropic',
+              'OpenAI',
+            ],
+          },
+          {
+            term: 'Cloud & DevOps',
+            chips: ['AWS', 'Docker', 'GitHub Actions', 'ELK', 'Grafana'],
+          },
         ],
       },
       {
-        kicker: 'Education',
-        lead: 'B.Tech, Computer Science',
+        id: 'edu',
+        name: 'Education',
+        hint: 'B.Tech · 8.33 CGPA',
+        kind: 'prose',
+        headline: 'B.Tech, Computer Science',
         figureValue: '8.33',
         figureCaption: 'CGPA',
         body: 'SRM University, Chennai · 2021–2025',
       },
       {
-        kicker: 'Community',
-        lead: 'SRM Tech Club',
+        id: 'com',
+        name: 'Community',
+        hint: 'SRM Tech Club',
+        kind: 'prose',
+        headline: 'SRM Tech Club',
         body: 'Organized the club’s AI workshop and mentored students through project work—more than 50 peers over the year.',
       },
     ],
