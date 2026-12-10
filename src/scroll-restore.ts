@@ -1,14 +1,5 @@
-import {
-  isWorkTileId,
-  workTileIdFromHref,
-  type WorkTileId,
-} from '../content/work.ts';
-
-export { isWorkTileId, type WorkTileId };
-
 export const SCROLL_TARGET_KEY = 'portfolio:scrollTarget';
 export const WORK_SCROLL_Y_KEY = 'portfolio:workScrollY';
-export const WORK_TILE_KEY = 'portfolio:workTile';
 export const WORK_NAV_OFFSET = 52;
 
 export type ScrollOptions = {
@@ -31,19 +22,11 @@ declare global {
   }
 }
 
-export function getWorkTileElement(id: WorkTileId): HTMLElement | null {
-  return document.querySelector(`a.card[data-work-tile="${id}"]`);
-}
-
 export function yForScrollAnchor(el: HTMLElement): number {
   return Math.max(
     0,
     Math.round(el.getBoundingClientRect().top + window.scrollY - WORK_NAV_OFFSET),
   );
-}
-
-function parseWorkTileId(value: string | null): WorkTileId | undefined {
-  return isWorkTileId(value) ? value : undefined;
 }
 
 /** "Selected work." heading, so it lands just below the nav. */
@@ -56,11 +39,12 @@ export function yForWorkTitle(): number | null {
   return title ? yForScrollAnchor(title) - 24 : null;
 }
 
-export function markScrollTargetWork(tileId?: WorkTileId): void {
+/**
+ * Remember that the next home load should land on "Selected work.".
+ * On the home page this also saves the exact Y; on case studies (no #work) the home page recomputes it.
+ */
+export function markScrollTargetWork(): void {
   sessionStorage.setItem(SCROLL_TARGET_KEY, 'work');
-
-  if (tileId) sessionStorage.setItem(WORK_TILE_KEY, tileId);
-  else sessionStorage.removeItem(WORK_TILE_KEY);
 
   const y = yForWorkTitle();
   if (y !== null) {
@@ -105,8 +89,7 @@ export function afterPageReveal(run: () => void): void {
 export function bindScrollTargetLinks(scope: ParentNode = document): void {
   scope.querySelectorAll<HTMLAnchorElement>('a[data-scroll-target="work"]').forEach((link) => {
     link.addEventListener('click', () => {
-      const tileId = parseWorkTileId(link.getAttribute('data-scroll-target-tile'));
-      markScrollTargetWork(tileId);
+      markScrollTargetWork();
     });
   });
 
@@ -129,18 +112,13 @@ function clearWorkHash(): void {
 function clearRestoreSession(): void {
   sessionStorage.removeItem(SCROLL_TARGET_KEY);
   sessionStorage.removeItem(WORK_SCROLL_Y_KEY);
-  sessionStorage.removeItem(WORK_TILE_KEY);
 }
-
-export type ScrollRestoreCompleteContext = {
-  tileId?: WorkTileId;
-};
 
 export function initScrollRestore(
   scrollToElement: ScrollFn,
   opts?: {
     pageRevealDone?: boolean;
-    onRestoreComplete?: (ctx: ScrollRestoreCompleteContext) => void;
+    onRestoreComplete?: () => void;
   },
 ): void {
   if ('scrollRestoration' in history) {
@@ -151,9 +129,7 @@ export function initScrollRestore(
     '.work a.card[href], .work-list a[data-work-tile]';
   document.querySelectorAll<HTMLAnchorElement>(workLinks).forEach((link) => {
     link.addEventListener('click', () => {
-      const href = link.getAttribute('href') ?? '';
-      const fromData = parseWorkTileId(link.getAttribute('data-work-tile'));
-      markScrollTargetWork(fromData ?? workTileIdFromHref(href));
+      markScrollTargetWork();
     });
   });
 
@@ -187,17 +163,15 @@ export function initScrollRestore(
       clearRestoreSession();
       clearWorkHash();
       document.documentElement.classList.remove('land-on-work');
-      opts?.onRestoreComplete?.({});
+      opts?.onRestoreComplete?.();
       return;
     }
 
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let restoredTileId: WorkTileId | undefined;
-
     const finish = (): void => {
       document.documentElement.classList.remove('land-on-work');
-      opts?.onRestoreComplete?.({ tileId: restoredTileId });
+      opts?.onRestoreComplete?.();
     };
 
     const attempt = (): void => {
@@ -210,9 +184,8 @@ export function initScrollRestore(
       }
 
       restored = true;
-      const hadSavedY = sessionStorage.getItem(WORK_SCROLL_Y_KEY) !== null;
-      const hadWorkTile = sessionStorage.getItem(WORK_TILE_KEY) !== null;
-      restoredTileId = parseWorkTileId(sessionStorage.getItem(WORK_TILE_KEY));
+      // Arrived from another page via a work link: jump. Bare #work URL: animate.
+      const fromSession = sessionStorage.getItem(SCROLL_TARGET_KEY) === 'work';
       clearRestoreSession();
       clearWorkHash();
 
@@ -223,7 +196,7 @@ export function initScrollRestore(
         return;
       }
 
-      const immediateRestore = reduceMotion || hadSavedY || hadWorkTile;
+      const immediateRestore = reduceMotion || fromSession;
 
       requestAnimationFrame(() => {
         scrollToWork({

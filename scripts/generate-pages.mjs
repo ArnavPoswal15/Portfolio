@@ -72,11 +72,11 @@ function renderHomeNav() {
   });
 }
 
-function renderCaseNav(scrollTargetTile) {
+function renderCaseNav() {
   const items = site.nav
     .map((link) => {
       if (link.href === '#work') {
-        return `<li><a href="../index.html" data-scroll-target="work" data-scroll-target-tile="${scrollTargetTile}">${escapeHtml(link.label)}</a></li>`;
+        return `<li><a href="../index.html" data-scroll-target="work">${escapeHtml(link.label)}</a></li>`;
       }
       return `<li><a href="../index.html${link.href}">${escapeHtml(link.label)}</a></li>`;
     })
@@ -357,7 +357,7 @@ function generateHome() {
 
 function generateCaseStudy(study) {
   const footerLinks = [
-    `<a class="more" href="../index.html" data-scroll-target="work" data-scroll-target-tile="${study.slug}">Back to work</a>`,
+    `<a class="more" href="../index.html" data-scroll-target="work">Back to work</a>`,
   ];
   if (study.githubUrl) {
     const label = study.slug === 'orderflow' ? 'View on GitHub' : 'Source on GitHub';
@@ -388,7 +388,7 @@ ${readPartial('footer-meta.html')
         '/src/styles/view-transitions.css',
       ],
     }),
-    nav: renderCaseNav(study.slug),
+    nav: renderCaseNav(),
     main: renderCaseStudyMain(study),
     footer,
     afterFooter: readPartial('lightbox.html'),

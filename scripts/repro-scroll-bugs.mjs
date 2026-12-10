@@ -1,68 +1,74 @@
 /**
- * Playwright scroll regression (tile restore, back-to-work).
+ * Playwright scroll regression: "Back to work" from a case study lands on the
+ * "Selected work." heading, just below the sticky nav.
+ *
  * Usage:
  *   npm run preview
- *   BASE=http://127.0.0.1:4173/Portfolio/ npm run test:scroll
+ *   BASE=http://localhost:4173/Portfolio/ npm run test:scroll
  *
- * Default BASE targets live GitHub Pages.
+ * Default BASE targets live GitHub Pages. Every step has a timeout and the whole
+ * run is capped, so it fails fast instead of hanging.
  */
 import { chromium } from 'playwright';
 
 const BASE = process.env.BASE ?? 'https://arnavposwal15.github.io/Portfolio/';
 const NAV_OFFSET = 52;
-/** Case study pages have large PNGs + third-party scripts; `load` can exceed Playwright defaults. */
-const NAV_WAIT = { waitUntil: 'domcontentloaded' };
+/** Must match `yForWorkTitle()` in src/scroll-restore.ts (nav offset plus 24px of breathing room). */
+const EXPECTED_HEADING_TOP = NAV_OFFSET + 24;
+const TOLERANCE = 40;
+const STEP_TIMEOUT_MS = 15_000;
+const RUN_TIMEOUT_MS = 90_000;
+const STUDIES = ['orderflow', 'focusfleet'];
 
-async function clickNav(page, selector, urlPattern) {
-  await page.click(selector, { force: true });
-  await page.waitForURL(urlPattern, NAV_WAIT);
+const runTimer = setTimeout(() => {
+  console.error(`SCROLL_RESTORE: FAIL (run exceeded ${RUN_TIMEOUT_MS / 1000}s)`);
+  process.exit(1);
+}, RUN_TIMEOUT_MS);
+
+function log(step) {
+  console.log(`· ${step}`);
 }
 
-async function waitForScrollSettle(page, ms = 2500) {
+async function settle(page, ms = 1500) {
   await page.waitForTimeout(ms);
-  await page.evaluate(async () => {
-    if (document.fonts?.ready) await document.fonts.ready;
-  });
-  await page.waitForTimeout(500);
+  // document.fonts.ready never resolves if the Google Fonts request stalls, and evaluate()
+  // has no timeout of its own: cap the wait so a slow font CDN can't hang the run.
+  await page.evaluate(() =>
+    Promise.race([
+      document.fonts?.ready,
+      new Promise((resolve) => setTimeout(resolve, 2000)),
+    ]).then(() => undefined),
+  );
+  await page.waitForTimeout(300);
 }
 
-async function measureTiles(page) {
-  return page.evaluate((navOffset) => {
-    const t1 = document.querySelector('a.card[data-work-tile="orderflow"]');
-    const t2 = document.querySelector('a.card[data-work-tile="focusfleet"]');
-    const work = document.getElementById('work');
-    const statement = document.querySelector('.statement');
-    const rect = (el) =>
-      el
-        ? {
-            top: Math.round(el.getBoundingClientRect().top),
-            bottom: Math.round(el.getBoundingClientRect().bottom),
-          }
-        : null;
+async function measureHeading(page) {
+  return page.evaluate(() => {
+    const h = document.querySelector('#work h2');
     return {
+      url: location.pathname,
       scrollY: Math.round(window.scrollY),
-      url: location.href,
-      session: {
-        scrollTarget: sessionStorage.getItem('portfolio:scrollTarget'),
-        workScrollY: sessionStorage.getItem('portfolio:workScrollY'),
-        workTile: sessionStorage.getItem('portfolio:workTile'),
-      },
-      work: rect(work),
-      statement: rect(statement),
-      t1: rect(t1),
-      t2: rect(t2),
-      alignedTile:
-        t1 && Math.abs(t1.getBoundingClientRect().top - navOffset) < 40
-          ? 'orderflow'
-          : t2 && Math.abs(t2.getBoundingClientRect().top - navOffset) < 40
-            ? 'focusfleet'
-            : 'none',
-      statementInView:
-        statement &&
-        statement.getBoundingClientRect().top < window.innerHeight * 0.5 &&
-        statement.getBoundingClientRect().bottom > navOffset,
+      headingTop: h ? Math.round(h.getBoundingClientRect().top) : null,
     };
-  }, NAV_OFFSET);
+  });
+}
+
+async function backToWorkFrom(page, slug) {
+  log(`home → ${slug}`);
+  await page.goto(`${BASE}index.html`, { waitUntil: 'domcontentloaded' });
+  await settle(page, 800);
+  await Promise.all([
+    page.waitForURL(new RegExp(`${slug}\\.html`), { waitUntil: 'domcontentloaded' }),
+    page.click(`.work-list a[data-work-tile="${slug}"]`, { force: true }),
+  ]);
+
+  log(`${slug} → Back to work`);
+  await Promise.all([
+    page.waitForURL(/index\.html/, { waitUntil: 'domcontentloaded' }),
+    page.click('a.more[data-scroll-target="work"]', { force: true }),
+  ]);
+  await settle(page);
+  return measureHeading(page);
 }
 
 async function main() {
@@ -71,66 +77,33 @@ async function main() {
     viewport: { width: 1280, height: 800 },
     reducedMotion: 'reduce',
   });
+  context.setDefaultTimeout(STEP_TIMEOUT_MS);
+  context.setDefaultNavigationTimeout(STEP_TIMEOUT_MS);
   const page = await context.newPage();
 
   const results = {};
-
-  await page.goto(`${BASE}index.html`, { waitUntil: 'domcontentloaded' });
-  await page.evaluate(() => {
-    const work = document.getElementById('work');
-    if (work) {
-      const y = work.getBoundingClientRect().top + window.scrollY - 52;
-      window.scrollTo(0, Math.max(0, y));
-    }
-  });
-  await waitForScrollSettle(page);
-  results.beforeOrderFlowClick = await measureTiles(page);
-
-  await clickNav(page, '.work-list a[data-work-tile="orderflow"]', /orderflow\.html/);
-  results.onOrderFlowPage = { url: page.url() };
-
-  await clickNav(page, 'a.more[data-scroll-target-tile="orderflow"]', /index\.html/);
-  await waitForScrollSettle(page, 3200);
-  results.orderFlowWorkNav = await measureTiles(page);
-
-  await page.goto(`${BASE}index.html`, { waitUntil: 'domcontentloaded' });
-  await waitForScrollSettle(page);
-  await clickNav(page, '.work-list a[data-work-tile="orderflow"]', /orderflow\.html/);
-  await waitForScrollSettle(page);
-
-  await page.goto(`${BASE}index.html`, { waitUntil: 'domcontentloaded' });
-  await waitForScrollSettle(page);
-  await clickNav(page, '.work-list a[data-work-tile="focusfleet"]', /focusfleet\.html/);
-  await waitForScrollSettle(page);
-
-  const sessionBeforeBack = await page.evaluate(() => ({
-    scrollTarget: sessionStorage.getItem('portfolio:scrollTarget'),
-    workScrollY: sessionStorage.getItem('portfolio:workScrollY'),
-    workTile: sessionStorage.getItem('portfolio:workTile'),
-  }));
-
-  await clickNav(page, 'a.more[data-scroll-target-tile="focusfleet"]', /index\.html/);
-  await waitForScrollSettle(page, 3200);
-  results.focusFleetBackToWork = await measureTiles(page);
-  results.sessionBeforeBack = sessionBeforeBack;
+  try {
+    for (const slug of STUDIES) results[slug] = await backToWorkFrom(page, slug);
+  } finally {
+    await browser.close();
+  }
 
   console.log(JSON.stringify(results, null, 2));
-
-  const orderOk = results.orderFlowWorkNav?.alignedTile === 'orderflow';
-  const focusOk = results.focusFleetBackToWork?.alignedTile === 'focusfleet';
-  if (!orderOk || !focusOk) {
+  const failures = STUDIES.filter((slug) => {
+    const top = results[slug]?.headingTop;
+    return top === null || top === undefined || Math.abs(top - EXPECTED_HEADING_TOP) > TOLERANCE;
+  });
+  if (failures.length) {
     console.error(
-      `SCROLL_RESTORE: FAIL (orderflow=${results.orderFlowWorkNav?.alignedTile}, focusfleet=${results.focusFleetBackToWork?.alignedTile})`,
+      `SCROLL_RESTORE: FAIL (heading not at ~${EXPECTED_HEADING_TOP}px after Back to work from: ${failures.join(', ')})`,
     );
-    await browser.close();
     process.exit(1);
   }
   console.log('SCROLL_RESTORE: OK');
-
-  await browser.close();
+  clearTimeout(runTimer);
 }
 
 main().catch((err) => {
-  console.error(err);
+  console.error(`SCROLL_RESTORE: FAIL (${err.message.split('\n')[0]})`);
   process.exit(1);
 });

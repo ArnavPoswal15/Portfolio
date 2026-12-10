@@ -61,7 +61,7 @@ Metrics and project facts should match resume/GitHub, not invented numbers.
 2. **Do not hand-edit generated output:** `index.html`, `work/*.html`, `public/page-bootstrap.js`, WebP under `public/work/` (when generated), and `public/work/image-manifest.json` are build artifacts. Regenerate instead. Gallery shots with **`preferPng: true`** in case study content render full PNG (all current gallery shots).
 3. **Write once, reuse:** Shared chrome (nav, footer, head, lightbox) lives in [`templates/partials/`](templates/partials/). Case study body HTML comes from [`scripts/render-sections.mjs`](scripts/render-sections.mjs). Do not duplicate markup across pages.
 4. **Scroll behavior has one authority:** [`src/scroll-restore.ts`](src/scroll-restore.ts) + early [`src/page-bootstrap.ts`](src/page-bootstrap.ts) (built to `public/page-bootstrap.js`). Do not add inline scroll scripts to HTML.
-5. **Preserve tile-aware “back to work”:** Returning from a case study must scroll to the **same work tile** (OrderFlow vs FocusFleet) using session keys and `data-scroll-target-tile` / `data-work-tile`. Run scroll regression after changes (below).
+5. **Preserve “back to work”:** Returning from a case study (Back to work link or nav “Work”, both `data-scroll-target="work"`) must land on the **“Selected work.” heading** just below the nav (`yForWorkTitle()`), jumping without an animated scroll. Run scroll regression after changes (below); CI runs it before every deploy.
 6. **Minimize diff scope:** Match existing style; no drive-by refactors unrelated to the task.
 
 ## Repository map
@@ -115,7 +115,7 @@ Defined in [`content/types.ts`](content/types.ts); rendered in `render-sections.
 
 - **Home entry:** [`src/main.ts`](src/main.ts) — word split, animations, prefetch, copy-email.
 - **Early scroll / view transitions:** [`public/page-bootstrap.js`](public/page-bootstrap.js) from `page-bootstrap.ts` — must stay small and synchronous in `<head>`.
-- **Scroll restore:** [`src/scroll-restore.ts`](src/scroll-restore.ts) — session keys (`portfolio:scrollTarget`, `portfolio:workScrollY`, `portfolio:workTile`), `getWorkTileElement()` uses **`a.card[data-work-tile="…"]`**. Tile IDs should match [`content/work.ts`](content/work.ts) slugs.
+- **Scroll restore:** [`src/scroll-restore.ts`](src/scroll-restore.ts) — session keys `portfolio:scrollTarget` and `portfolio:workScrollY`; the landing position comes from `yForWorkTitle()` (`#work h2`). `data-work-tile` on wallet cards/list links is used by the wallet and prefetch, and its IDs should match [`content/work.ts`](content/work.ts) slugs.
 - **Animations:** [`src/animations.ts`](src/animations.ts) — dynamic `import()` of gsap/lenis (hero + statement scroll triggers).
 - **Work wallet:** [`src/work-wallet.ts`](src/work-wallet.ts) — list/stack sync, card tilt, veil navigation, touch swipe; imported from [`src/main.ts`](src/main.ts).
 - **Interactions:** [`src/interactions.ts`](src/interactions.ts) — magnetic pill/primary nav links (desktop); nav hide/show via Lenis on home or window scroll on case studies. Scope primary nav with `nav[aria-label="Primary"]`.
