@@ -46,7 +46,30 @@ function renderClarityScript() {
   return apply(readPartial('clarity.html'), { CLARITY_PROJECT_ID: id });
 }
 
-function renderHead({ title, description, stylesheets }) {
+/** Open Graph, Twitter card and canonical tags. `pagePath` is relative to the site root ('' for home). */
+function renderShareMeta({ title, description, pagePath, type }) {
+  const pageUrl = new URL(pagePath, site.url).href;
+  const imageUrl = new URL(site.ogImage.path, site.url).href;
+  const tags = [
+    `<link rel="canonical" href="${pageUrl}">`,
+    `<meta property="og:type" content="${type}">`,
+    `<meta property="og:site_name" content="${escapeHtml(site.name)}">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${pageUrl}">`,
+    `<meta property="og:image" content="${imageUrl}">`,
+    `<meta property="og:image:width" content="${site.ogImage.width}">`,
+    `<meta property="og:image:height" content="${site.ogImage.height}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(site.ogImage.alt)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:image" content="${imageUrl}">`,
+  ];
+  return tags.join('\n');
+}
+
+function renderHead({ title, description, stylesheets, pagePath = '', type = 'website' }) {
   const critical = minifyCriticalCss(
     readFileSync(join(root, 'src/styles/critical-inline.css'), 'utf8'),
   );
@@ -54,6 +77,7 @@ function renderHead({ title, description, stylesheets }) {
   return apply(readPartial('head.html'), {
     TITLE: escapeHtml(title),
     DESCRIPTION: escapeHtml(description),
+    SHARE_META: renderShareMeta({ title, description, pagePath, type }),
     BASE: SITE_BASE,
     FAVICON_V,
     CRITICAL_CSS: `<style>${critical}</style>`,
@@ -72,11 +96,11 @@ function renderHomeNav() {
   });
 }
 
-function renderCaseNav(scrollTargetTile) {
+function renderCaseNav() {
   const items = site.nav
     .map((link) => {
       if (link.href === '#work') {
-        return `<li><a href="../index.html" data-scroll-target="work" data-scroll-target-tile="${scrollTargetTile}">${escapeHtml(link.label)}</a></li>`;
+        return `<li><a href="../index.html" data-scroll-target="work">${escapeHtml(link.label)}</a></li>`;
       }
       return `<li><a href="../index.html${link.href}">${escapeHtml(link.label)}</a></li>`;
     })
@@ -93,9 +117,8 @@ function renderWorkWallet() {
   const links = workEntries.filter((entry) => entry.kind === 'link');
   const listItems = links
     .map((entry, i) => {
-      const num = String(i + 1).padStart(2, '0');
       return `        <li><a href="${entry.href}" data-work-tile="${entry.slug}" data-i="${i}">
-          <span class="n">${num}</span><span class="t">${escapeHtml(entry.title)}</span><span class="go more" aria-hidden="true"></span>
+          <span class="t">${escapeHtml(entry.title)}</span><span class="go more" aria-hidden="true"></span>
           <span class="s">${escapeHtml(entry.wallet.listLine)}</span></a></li>`;
     })
     .join('\n');
@@ -188,7 +211,7 @@ function renderAbout() {
         <span class="acc-hint">${escapeHtml(row.hint)}</span>
         <span class="acc-icon" aria-hidden="true"></span>
       </button>
-      <div class="acc-panel" id="${panelId}" role="region">
+      <div class="acc-panel" id="${panelId}" role="region"${open ? '' : ' inert'}>
         <div class="acc-clip"><div class="acc-body">
 ${renderAboutAccordionBody(row)}
         </div></div>
@@ -358,7 +381,7 @@ function generateHome() {
 
 function generateCaseStudy(study) {
   const footerLinks = [
-    `<a class="more" href="../index.html" data-scroll-target="work" data-scroll-target-tile="${study.slug}">Back to work</a>`,
+    `<a class="more" href="../index.html" data-scroll-target="work">Back to work</a>`,
   ];
   if (study.githubUrl) {
     const label = study.slug === 'orderflow' ? 'View on GitHub' : 'Source on GitHub';
@@ -383,13 +406,15 @@ ${readPartial('footer-meta.html')
     head: renderHead({
       title: site.titleTemplate(`${study.title} – Case study`),
       description: study.description,
+      pagePath: `work/${study.slug}.html`,
+      type: 'article',
       stylesheets: [
         '/src/styles/site.css',
         '/src/styles/case-study.css',
         '/src/styles/view-transitions.css',
       ],
     }),
-    nav: renderCaseNav(study.slug),
+    nav: renderCaseNav(),
     main: renderCaseStudyMain(study),
     footer,
     afterFooter: readPartial('lightbox.html'),

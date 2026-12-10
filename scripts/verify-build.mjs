@@ -28,4 +28,19 @@ for (const page of ['orderflow.html', 'focusfleet.html', 'fraud-call.html', 'fol
   }
 }
 
+for (const page of ['index.html', ...['orderflow', 'focusfleet', 'fraud-call', 'folio'].map((s) => `work/${s}.html`)]) {
+  const html = readFileSync(join(dist, page), 'utf8');
+  for (const tag of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card', 'rel="canonical"']) {
+    if (!html.includes(tag)) {
+      console.error(`verify-build: ${page} missing share tag ${tag}`);
+      process.exit(1);
+    }
+  }
+  const image = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? '';
+  if (!image.startsWith('https://')) {
+    console.error(`verify-build: ${page} og:image must be an absolute https URL (got "${image}")`);
+    process.exit(1);
+  }
+}
+
 console.log('verify-build: OK');

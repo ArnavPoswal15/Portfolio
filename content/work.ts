@@ -96,23 +96,6 @@ export const linkedWorkSlugs: WorkTileId[] = [
   'folio',
 ];
 
-export function isWorkTileId(value: string | null | undefined): value is WorkTileId {
-  return (
-    value === 'orderflow' ||
-    value === 'focusfleet' ||
-    value === 'fraud-call' ||
-    value === 'folio'
-  );
-}
-
-export function workTileIdFromHref(href: string): WorkTileId | undefined {
-  if (href.includes('orderflow')) return 'orderflow';
-  if (href.includes('focusfleet')) return 'focusfleet';
-  if (href.includes('fraud-call')) return 'fraud-call';
-  if (href.includes('folio')) return 'folio';
-  return undefined;
-}
-
 export function getLinkedWorkEntry(slug: WorkTileId) {
   const entry = workEntries.find((e) => e.kind === 'link' && e.slug === slug);
   if (entry?.kind === 'link') return entry;

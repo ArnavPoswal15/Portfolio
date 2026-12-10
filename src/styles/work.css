@@ -7,13 +7,12 @@
 }
 .work-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .work-list a{
-  display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:6px;
+  display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px;
   padding:18px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;
   transition:padding .25s var(--ease),opacity .2s
 }
-.work-list .n{font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums}
 .work-list .t{font-size:clamp(20px,2.2vw,22px);font-weight:600;letter-spacing:-.015em}
-.work-list .s{grid-column:2;font-size:14px;color:var(--fg2);line-height:1.4;margin-top:2px}
+.work-list .s{grid-column:1;font-size:14px;color:var(--fg2);line-height:1.4;margin-top:2px}
 .work-list .go{font-size:18px;opacity:0;transform:translateX(-6px);transition:.25s var(--ease);color:var(--blue)}
 .work-list.has-active a{opacity:.42}
 .work-list.has-active a.on{opacity:1;padding-left:14px}

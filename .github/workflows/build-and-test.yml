@@ -1,0 +1,41 @@
+name: Build and test
+
+# Shared by deploy-pages.yml (master) and ci.yml (pull requests, staging).
+on:
+  workflow_call:
+    inputs:
+      upload-pages:
+        description: Upload dist/ as the GitHub Pages artifact after tests pass
+        type: boolean
+        default: false
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Scroll regression against the built site
+        timeout-minutes: 5
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4173/Portfolio/ > /dev/null && break
+            sleep 1
+          done
+          BASE=http://localhost:4173/Portfolio/ npm run test:scroll
+
+      - if: inputs.upload-pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist

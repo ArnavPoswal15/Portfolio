@@ -1,10 +1,8 @@
 import {
   SCROLL_TARGET_KEY,
   WORK_SCROLL_Y_KEY,
-  WORK_TILE_KEY,
   yForScrollAnchor,
   yForWorkTitle,
-  isWorkTileId,
 } from './scroll-restore';
 
 (function bootstrapPage() {
@@ -62,10 +60,9 @@ import {
     }
   }
 
-  function tileFallbackScroll() {
+  /** Returning from a case study (no saved Y): land on the work heading before first paint settles. */
+  function workTitleFallbackScroll() {
     if (sessionStorage.getItem(SCROLL_TARGET_KEY) !== 'work') return;
-    const tileIdRaw = sessionStorage.getItem(WORK_TILE_KEY);
-    if (!isWorkTileId(tileIdRaw)) return;
     if (sessionStorage.getItem(WORK_SCROLL_Y_KEY) !== null) return;
 
     const y = yForWorkTitle();
@@ -74,9 +71,9 @@ import {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', tileFallbackScroll, { once: true });
+    document.addEventListener('DOMContentLoaded', workTitleFallbackScroll, { once: true });
   } else {
-    tileFallbackScroll();
+    workTitleFallbackScroll();
   }
 })();
 

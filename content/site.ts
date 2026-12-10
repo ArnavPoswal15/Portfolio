@@ -2,6 +2,13 @@ import type { SiteConfig } from './types';
 
 export const site: SiteConfig = {
   name: 'Arnav Poswal',
+  url: 'https://arnavposwal15.github.io/Portfolio/',
+  ogImage: {
+    path: 'og.png',
+    alt: 'Arnav Poswal: Thoughtful software. Obsessively crafted.',
+    width: 1200,
+    height: 630,
+  },
   homeTitle: 'Arnav Poswal – Software engineer',
   titleTemplate: (page) => `${page} – Arnav Poswal`,
   metaDescription:
