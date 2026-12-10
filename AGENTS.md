@@ -38,7 +38,7 @@ When editing [`content/`](content/) or styles, **do not** introduce generic temp
 | Fade-slide-up on every section | Hero load + statement pin + one tile gimmick |
 | Hover lift/glow on every card | Restrained hovers already in CSS |
 
-**Motion budget (home):** hero headline mask on load; hero `.hero-in` scrub; statement word reveal; wallet stack fan-in, card tilt/gloss, and color veil on navigate; scroll-linked nav hide/show on fast scroll. Case studies: lightbox gestures (drag dismiss, swipe, pinch/double-tap zoom). Primary nav styles are scoped to `nav[aria-label="Primary"]` (footer `case-links` excluded). Do not add another signature animation without removing or replacing one.
+**Motion budget (home):** hero headline mask on load; hero `.hero-in` scrub; hero headline particle disintegration on pointer (`src/hero-particles.ts`; off for reduced motion, starts only after the intro mask finishes); statement word reveal; wallet stack fan-in, card tilt/gloss, and color veil on navigate; scroll-linked nav hide/show on fast scroll. Case studies: lightbox gestures (drag dismiss, swipe, pinch/double-tap zoom). Primary nav styles are scoped to `nav[aria-label="Primary"]` (footer `case-links` excluded). Do not add another signature animation without removing or replacing one.
 
 **Quality floor:** responsive layout, visible `:focus-visible`, `prefers-reduced-motion` honored (static content, no view transitions), core copy readable if JS fails.
 

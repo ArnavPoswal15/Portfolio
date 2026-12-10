@@ -7,11 +7,16 @@ import { initCopyEmail } from './ui/copy-email';
 import { initWorkWallet } from './work-wallet';
 
 document.querySelectorAll('[data-split]').forEach((el) => {
-  const text = el.textContent?.trim() ?? '';
-  el.innerHTML = text
-    .split(/\s+/)
-    .map((w) => `<span class="w">${w}</span>`)
-    .join(' ');
+  const words = (el.textContent ?? '').trim().split(/\s+/).filter(Boolean);
+  const frag = document.createDocumentFragment();
+  words.forEach((word, i) => {
+    if (i > 0) frag.append(' ');
+    const span = document.createElement('span');
+    span.className = 'w';
+    span.textContent = word;
+    frag.append(span);
+  });
+  el.replaceChildren(frag);
 });
 
 initInteractions();

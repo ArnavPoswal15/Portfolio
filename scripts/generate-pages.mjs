@@ -93,9 +93,8 @@ function renderWorkWallet() {
   const links = workEntries.filter((entry) => entry.kind === 'link');
   const listItems = links
     .map((entry, i) => {
-      const num = String(i + 1).padStart(2, '0');
       return `        <li><a href="${entry.href}" data-work-tile="${entry.slug}" data-i="${i}">
-          <span class="n">${num}</span><span class="t">${escapeHtml(entry.title)}</span><span class="go more" aria-hidden="true"></span>
+          <span class="t">${escapeHtml(entry.title)}</span><span class="go more" aria-hidden="true"></span>
           <span class="s">${escapeHtml(entry.wallet.listLine)}</span></a></li>`;
     })
     .join('\n');
@@ -188,7 +187,7 @@ function renderAbout() {
         <span class="acc-hint">${escapeHtml(row.hint)}</span>
         <span class="acc-icon" aria-hidden="true"></span>
       </button>
-      <div class="acc-panel" id="${panelId}" role="region">
+      <div class="acc-panel" id="${panelId}" role="region"${open ? '' : ' inert'}>
         <div class="acc-clip"><div class="acc-body">
 ${renderAboutAccordionBody(row)}
         </div></div>
