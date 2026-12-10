@@ -2,6 +2,10 @@ export type NavLink = { label: string; href: string };
 
 export type SiteConfig = {
   name: string;
+  /** Absolute production URL with trailing slash; used for canonical and share (Open Graph) links. */
+  url: string;
+  /** Share card for link previews (LinkedIn, Slack, X). Path is relative to the site base. */
+  ogImage: { path: string; alt: string; width: number; height: number };
   titleTemplate: (page: string) => string;
   homeTitle: string;
   metaDescription: string;

@@ -46,7 +46,30 @@ function renderClarityScript() {
   return apply(readPartial('clarity.html'), { CLARITY_PROJECT_ID: id });
 }
 
-function renderHead({ title, description, stylesheets }) {
+/** Open Graph, Twitter card and canonical tags. `pagePath` is relative to the site root ('' for home). */
+function renderShareMeta({ title, description, pagePath, type }) {
+  const pageUrl = new URL(pagePath, site.url).href;
+  const imageUrl = new URL(site.ogImage.path, site.url).href;
+  const tags = [
+    `<link rel="canonical" href="${pageUrl}">`,
+    `<meta property="og:type" content="${type}">`,
+    `<meta property="og:site_name" content="${escapeHtml(site.name)}">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:url" content="${pageUrl}">`,
+    `<meta property="og:image" content="${imageUrl}">`,
+    `<meta property="og:image:width" content="${site.ogImage.width}">`,
+    `<meta property="og:image:height" content="${site.ogImage.height}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(site.ogImage.alt)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:image" content="${imageUrl}">`,
+  ];
+  return tags.join('\n');
+}
+
+function renderHead({ title, description, stylesheets, pagePath = '', type = 'website' }) {
   const critical = minifyCriticalCss(
     readFileSync(join(root, 'src/styles/critical-inline.css'), 'utf8'),
   );
@@ -54,6 +77,7 @@ function renderHead({ title, description, stylesheets }) {
   return apply(readPartial('head.html'), {
     TITLE: escapeHtml(title),
     DESCRIPTION: escapeHtml(description),
+    SHARE_META: renderShareMeta({ title, description, pagePath, type }),
     BASE: SITE_BASE,
     FAVICON_V,
     CRITICAL_CSS: `<style>${critical}</style>`,
@@ -382,6 +406,8 @@ ${readPartial('footer-meta.html')
     head: renderHead({
       title: site.titleTemplate(`${study.title} – Case study`),
       description: study.description,
+      pagePath: `work/${study.slug}.html`,
+      type: 'article',
       stylesheets: [
         '/src/styles/site.css',
         '/src/styles/case-study.css',
