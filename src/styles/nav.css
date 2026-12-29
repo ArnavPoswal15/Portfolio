@@ -28,8 +28,9 @@ nav[aria-label="Primary"] ul{align-items:center}
 }
 @media (max-width:374px){
   nav[aria-label="Primary"] b{white-space:nowrap;font-size:14px}
-  nav[aria-label="Primary"] ul{gap:12px;font-size:12px}
-  :root[data-theme] .theme-item{margin-left:-12px}
+  /* Tight enough for wide fallback fonts (DejaVu on Linux), not only Inter. */
+  nav[aria-label="Primary"] ul{gap:8px;font-size:12px;letter-spacing:-.03em}
+  :root[data-theme] .theme-item{margin-left:-14px}
 }
 /* Never hide the bar from someone tabbing through it. */
 nav[aria-label="Primary"].nav--hidden:has(:focus-visible){transform:none}
