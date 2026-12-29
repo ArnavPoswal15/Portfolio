@@ -1,6 +1,6 @@
 :root{
   --bg:#fbfbfd; --alt:#f5f5f7; --fg:#1d1d1f; --fg2:#6e6e73; --line:rgba(0,0,0,.12);
-  --blue:#0066cc; --nav:rgba(251,251,253,.72); --ease:cubic-bezier(.28,.11,.32,1);
+  --blue:#0066cc; --pill:#0066cc; --nav:rgba(251,251,253,.72); --ease:cubic-bezier(.28,.11,.32,1);
   accent-color:var(--blue);
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -9,6 +9,13 @@
 }
 :root[data-theme="dark"]{--bg:#000;--alt:#161617;--fg:#f5f5f7;--fg2:#a1a1a6;--line:rgba(255,255,255,.16);--blue:#2997ff;--nav:rgba(0,0,0,.72);color-scheme:dark}
 html{color-scheme:light dark;background:var(--bg);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 52px);-webkit-text-size-adjust:100%;font-optical-sizing:auto}
+/* A chosen theme also sets scrollbars and native controls. */
+:root[data-theme="light"]{color-scheme:light}
+/* Project colours, shared by home panels and case-study heroes. */
+.tone--t1{--tone:#1d1d1f;--on-tone:#f5f5f7}
+.tone--t2{--tone:#0b5bd0;--on-tone:#fff}
+.tone--t3{--tone:#c8322b;--on-tone:#fff}
+.tone--t4{--tone:#f5b83d;--on-tone:#2a1a08}
 ::selection{background:color-mix(in srgb,var(--blue) 28%,transparent);color:var(--fg)}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}

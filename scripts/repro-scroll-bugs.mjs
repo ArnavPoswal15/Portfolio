@@ -59,7 +59,7 @@ async function backToWorkFrom(page, slug) {
   await settle(page, 800);
   await Promise.all([
     page.waitForURL(new RegExp(`${slug}\\.html`), { waitUntil: 'domcontentloaded' }),
-    page.click(`.work-list a[data-work-tile="${slug}"]`, { force: true }),
+    page.click(`.work a[data-work-tile="${slug}"]`, { force: true }),
   ]);
 
   log(`${slug} → Back to work`);

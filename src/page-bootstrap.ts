@@ -4,6 +4,9 @@ import {
   yForScrollAnchor,
   yForWorkTitle,
 } from './scroll-restore';
+import { applyTheme } from './theme';
+
+applyTheme();
 
 (function bootstrapPage() {
   const queue: Array<() => void> = [];

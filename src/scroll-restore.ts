@@ -125,9 +125,7 @@ export function initScrollRestore(
     history.scrollRestoration = 'manual';
   }
 
-  const workLinks =
-    '.work a.card[href], .work-list a[data-work-tile]';
-  document.querySelectorAll<HTMLAnchorElement>(workLinks).forEach((link) => {
+  document.querySelectorAll<HTMLAnchorElement>('.work a[data-work-tile]').forEach((link) => {
     link.addEventListener('click', () => {
       markScrollTargetWork();
     });

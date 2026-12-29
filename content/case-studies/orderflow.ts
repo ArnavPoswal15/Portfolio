@@ -9,6 +9,20 @@ export const orderflowCaseStudy: CaseStudyContent = {
     'A distributed checkout where order, inventory, and payment each own a database and coordinate through events—not synchronous REST chains.',
   stackLine:
     'Java 21, Spring Boot, Kafka, PostgreSQL, Redis, Flyway, Testcontainers, Next.js storefront, k6',
+  stackIcons: [
+    { name: 'Java', icon: 'java' },
+    { name: 'Spring Boot', icon: 'spring-boot' },
+    { name: 'Kafka', icon: 'kafka' },
+    { name: 'PostgreSQL', icon: 'postgresql' },
+    { name: 'Redis', icon: 'redis' },
+    { name: 'Next.js', icon: 'nextjs' },
+  ],
+  heroLinks: [
+    {
+      label: 'View on GitHub',
+      href: 'https://github.com/ArnavPoswal15/orderflow-platform',
+    },
+  ],
   githubUrl: 'https://github.com/ArnavPoswal15/orderflow-platform',
   nextProject: {
     slug: 'focusfleet',
@@ -18,7 +32,7 @@ export const orderflowCaseStudy: CaseStudyContent = {
   sections: [
     {
       type: 'prose',
-      heading: 'Problem',
+      heading: 'Problem.',
       paragraphs: [
         'The platform models grocery-style checkout with three bounded contexts: order, inventory, and payment. Each service has its own PostgreSQL database so teams can deploy and fail independently.',
         'The hard part is concurrency on a hot SKU: many shoppers can hit checkout at once. The system must never oversell, must not lose events after a commit, and must roll back automatically when payment fails—release stock and refund the customer without manual ops.',
@@ -32,7 +46,7 @@ export const orderflowCaseStudy: CaseStudyContent = {
     },
     {
       type: 'gallery',
-      heading: 'In the browser',
+      heading: 'In the browser.',
       rows: [
         {
           shots: [
@@ -113,8 +127,12 @@ export const orderflowCaseStudy: CaseStudyContent = {
     },
     {
       type: 'results',
-      heading: 'Proof',
-      metric: '1 order · 0 overselling',
+      heading: 'Proof.',
+      figures: [
+        { value: '50', caption: 'checkouts at the same moment' },
+        { value: '1', caption: 'unit left in stock' },
+        { value: '0', caption: 'oversold' },
+      ],
       paragraphs: [
         'k6 fired <strong>50 concurrent checkout attempts</strong> against <strong>1 unit</strong> of stock. Exactly one order confirmed; the rest failed through <code>inventory.rejected</code> and cancellation—not by averaging load, but by racing on one SKU.',
       ],
@@ -123,9 +141,8 @@ export const orderflowCaseStudy: CaseStudyContent = {
     },
     {
       type: 'retro',
-      heading: 'What I’d change next',
+      heading: 'What I’d change next.',
       items: [
-        'Add saga observability—correlation IDs on every event and traces in Kibana—before adding more services.',
         'Re-evaluate an orchestrated saga if business rules explode; choreography gets hard to reason about in one diagram.',
         'Run sustained RPS and Kafka lag SLO tests, not only the single-SKU race.',
         'Harden dead-letter replay tooling and runbooks so ops can recover without reading Java stack traces.',

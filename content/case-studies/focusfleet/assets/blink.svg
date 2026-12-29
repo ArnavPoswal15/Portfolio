@@ -1,0 +1,15 @@
+<svg viewBox="0 0 480 312" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g stroke-width="4">
+    <path d="M22 48Q70 4 118 48Q70 92 22 48Z"/><circle cx="70" cy="48" r="15" fill="currentColor" stroke="none"/>
+    <path d="M192 48Q240 30 288 48Q240 90 192 48Z"/><path d="M225 41.500a15 15 0 1 0 30 0Z" fill="currentColor" stroke="none"/>
+    <path d="M362 46Q410 84 458 46M384 64l-7 11M410 68v13M436 64l7 11"/>
+  </g>
+  <path d="M0 226H480" stroke-width="2" stroke-dasharray="2 8" opacity=".6"/>
+  <path d="M322 160V290" stroke-width="2" opacity=".45"/>
+  <path d="M2 180C30 174 52 184 76 179C88 176 91 262 100 262S112 176 124 179C152 184 176 174 198 182C222 191 230 262 256 266C300 272 420 264 478 267" stroke-width="4"/>
+  <circle cx="322" cy="267.500" r="8" fill="currentColor" stroke="none"/>
+  <g fill="currentColor" stroke="none" font-size="22" font-weight="500" letter-spacing="-.3">
+    <g text-anchor="middle"><text x="70" y="124">Focused</text><text x="240" y="124">Warning</text><text x="410" y="124">Drowsy</text></g>
+    <g font-size="20" font-weight="400"><text x="100" y="298" text-anchor="middle">A blink</text><text x="336" y="298">2 seconds shut</text></g>
+  </g>
+</svg>

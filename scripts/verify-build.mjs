@@ -12,8 +12,8 @@ if (cssFiles.length === 0) {
 }
 
 const css = cssFiles.map((f) => readFileSync(join(assetsDir, f), 'utf8')).join('\n');
-if (!css.includes('.case-study .specs .row')) {
-  console.error('verify-build: case-study CSS missing .case-study .specs .row rules');
+if (!css.includes('.specs .row')) {
+  console.error('verify-build: case-study CSS missing .specs .row rules');
   process.exit(1);
 }
 
@@ -35,6 +35,15 @@ for (const page of ['index.html', ...['orderflow', 'focusfleet', 'fraud-call', '
       console.error(`verify-build: ${page} missing share tag ${tag}`);
       process.exit(1);
     }
+  }
+  if (html.includes('\uFFFD')) {
+    console.error(`verify-build: ${page} contains a broken character (check that its content and SVG files are UTF-8)`);
+    process.exit(1);
+  }
+  const visibleTag = html.match(/&lt;\/?(code|strong|em|a|b|br)\b[^&]*&gt;/)?.[0];
+  if (visibleTag) {
+    console.error(`verify-build: ${page} shows a raw HTML tag to visitors (${visibleTag})`);
+    process.exit(1);
   }
   const image = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? '';
   if (!image.startsWith('https://')) {

@@ -65,47 +65,52 @@ export function renderGalleryImage(shot, basePath = '') {
       </figure>`;
 }
 
-/**
- * @param {import('../content/types.ts').CaseStudySection[]} sections
- */
-export function renderCaseStudySections(sections) {
-  return sections
-    .map((section) => {
-      switch (section.type) {
-        case 'prose':
-          return `<section>
+/** Large numbers on the black band; shared by home Experience and case-study results. */
+export function renderFigures(figures) {
+  return `<dl class="figures">
+${figures
+  .map(
+    (f) =>
+      `      <div><dt>${escapeHtml(f.caption)}</dt><dd>${escapeHtml(f.value)}</dd></div>`,
+  )
+  .join('\n')}
+    </dl>`;
+}
+
+/** @param {import('../content/types.ts').CaseStudySection} section */
+function renderSection(section) {
+  switch (section.type) {
+    case 'prose':
+      return `<section class="split">
       <h2>${escapeHtml(section.heading)}</h2>
-${section.paragraphs.map((p) => `      <p>${p}</p>`).join('\n')}
+      <div>
+${section.paragraphs.map((p) => `        <p>${p}</p>`).join('\n')}
+      </div>
     </section>`;
-        case 'figure': {
-          const svg = readFileSync(join(root, section.svgPath), 'utf8').trim();
-          return `<figure class="arch">
+    case 'figure': {
+      const svg = readFileSync(join(root, section.svgPath), 'utf8').trim();
+      return `<figure class="arch">
       <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var f=document.currentScript.parentElement;if(f)f.classList.add('arch-armed')}</script>
+      <div class="arch-scroll" role="group" aria-label="Diagram" tabindex="0">
       ${svg}
+      </div>
       <figcaption>${section.caption}</figcaption>
     </figure>`;
-        }
-        case 'gallery': {
-          const rowsHtml = section.rows
-            .map((row) => {
-              const shots = row.shots.map((shot) => renderGalleryImage(shot)).join('\n      ');
-              if (row.shots.length === 1 && (row.shots[0].layout === 'hero' || row.shots[0].layout === 'wide')) {
-                return `      ${shots}`;
-              }
-              const gridClass =
-                row.layout === 'pair' ? 'shots-grid shots-grid--pair' : 'shots-grid';
-              return `      <div class="${gridClass}">
-        ${shots}
-      </div>`;
-            })
-            .join('\n');
-          return `<section class="shots" aria-label="Screenshots">
+    }
+    case 'gallery': {
+      const rowsHtml = section.rows
+        .map((row) => {
+          const shots = row.shots.map((shot) => renderGalleryImage(shot)).join('\n      ');
+          return row.layout === 'pair' ? `      <div class="shots-pair">\n        ${shots}\n      </div>` : `      ${shots}`;
+        })
+        .join('\n');
+      return `<section class="shots">
       <h2>${escapeHtml(section.heading)}</h2>
 ${rowsHtml}
     </section>`;
-        }
-        case 'specs':
-          return `<section class="specs">
+    }
+    case 'specs':
+      return `<section class="specs">
 ${section.rows
   .map(
     (row) => `      <article class="row">
@@ -115,39 +120,56 @@ ${section.rows
   )
   .join('\n')}
     </section>`;
-        case 'results':
-          return `<section class="results">
-      <h2>${escapeHtml(section.heading)}</h2>
-      <div class="callout">
-        <p class="metric">${section.metric}</p>
-${section.paragraphs.map((p) => `        <p>${p}</p>`).join('\n')}
-        ${section.noteLine ? `<p class="note-line">${section.noteLine}</p>` : ''}
-      </div>
-    </section>`;
-        case 'retro':
-          return `<section class="retro">
+    case 'results':
+      return `<section class="experience results">
+  <div class="wrap">
+    <h2${section.figures ? '' : ' class="results-headline"'}>${escapeHtml(section.heading)}</h2>
+    ${section.figures ? renderFigures(section.figures) : ''}
+${section.paragraphs.map((p) => `    <p class="experience-body">${p}</p>`).join('\n')}
+    ${section.noteLine ? `<p class="experience-body note-line">${section.noteLine}</p>` : ''}
+    ${section.cta ? `<a class="results-cta" href="${escapeHtml(section.cta.href)}" target="_blank" rel="noopener">${escapeHtml(section.cta.label)}</a>` : ''}
+  </div>
+</section>`;
+    case 'retro':
+      return `<section class="retro split">
       <h2>${escapeHtml(section.heading)}</h2>
       <ul>
-${section.items.map((item) => `        <li>${escapeHtml(item)}</li>`).join('\n')}
+${section.items.map((item) => `        <li>${item}</li>`).join('\n')}
       </ul>
     </section>`;
-        default:
-          return '';
-      }
+    default:
+      return '';
+  }
+}
+
+/**
+ * Sections sit in the page column, except results: a full-width band.
+ * @param {import('../content/types.ts').CaseStudySection[]} sections
+ */
+export function renderCaseStudySections(sections) {
+  return sections
+    .map((section) => {
+      const html = renderSection(section);
+      return section.type === 'results' ? html : `<div class="wrap">\n    ${html}\n  </div>`;
     })
-    .join('\n\n    ');
+    .join('\n\n  ');
 }
 
 /**
  * @param {{ slug: string; title: string; desc: string }} next
+ * @param {string} logoPath
  */
-export function renderNextProject(next) {
+export function renderNextProject(next, logoPath) {
+  const logo = readFileSync(join(root, logoPath), 'utf8').trim();
   return `<section class="next-project" aria-label="Next project">
       <p class="next-label">Next project</p>
       <a class="next-link" href="${escapeHtml(next.slug)}.html">
-        <span class="next-title">${escapeHtml(next.title)}</span>
-        <span class="next-desc">${escapeHtml(next.desc)}</span>
-        <span class="more">Learn more</span>
+        <span>
+          <span class="next-title">${escapeHtml(next.title)}</span>
+          <span class="next-desc">${escapeHtml(next.desc)}</span>
+          <span class="more">Learn more</span>
+        </span>
+        ${logo}
       </a>
     </section>`;
 }

@@ -1,151 +1,59 @@
-.about{padding:clamp(60px,10vw,140px) 0}
-.about-intro{
-  display:flex;align-items:center;gap:clamp(16px,2.5vw,22px);
+.about{padding:clamp(72px,10vw,128px) 0}
+.about-lead{font-size:clamp(19px,2.2vw,24px);line-height:1.42;font-weight:500;letter-spacing:-.02em;max-width:34em;margin-top:18px;text-wrap:pretty}
+/* Skill icons. One scrollable line per row until src/skills-shelf.ts makes them loop. */
+.shelf{--size:clamp(84px,8.6vw,116px);--gap:calc(var(--size)*.19);margin-top:clamp(36px,5vw,60px)}
+.shelf-row{display:flex;overflow-x:auto;scrollbar-width:none}
+.shelf-row::-webkit-scrollbar{display:none}
+.shelf ul{display:flex;flex:none;margin:0;padding:calc(var(--gap)*.4) 0 calc(var(--gap)*.6);list-style:none}
+.shelf li{flex:none;width:var(--size);height:var(--size);margin-right:var(--gap);border-radius:23%;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.2),0 7px 14px -6px rgba(0,0,0,.32)}
+@supports (corner-shape:squircle){.shelf li{border-radius:37%;corner-shape:squircle}}
+.shelf img{display:block;width:100%;height:100%}
+/* On black, a faint edge keeps the dark tiles visible. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shelf li{border:1px solid rgba(255,255,255,.16)}}
+:root[data-theme="dark"] .shelf li{border:1px solid rgba(255,255,255,.16)}
+.shelf.is-moving{overflow:hidden}
+/* Three clearly different speeds: about 1x, 1.5x and 3x from top to bottom. */
+.is-moving .shelf-row{width:max-content;overflow:visible;animation:shelf 86s linear infinite}
+.is-moving .shelf-row:nth-child(2){margin-left:calc((var(--size) + var(--gap))/-2);animation-duration:64s}
+.is-moving .shelf-row:nth-child(3){animation-duration:32s}
+.shelf.is-paused .shelf-row,.shelf-row.is-held{animation-play-state:paused}
+/* The row holds four copies of its icons, so a quarter of its width is one full loop. */
+@keyframes shelf{to{transform:translateX(-25%)}}
+.shelf-toggle{display:grid;place-items:center;width:44px;height:44px;margin:20px 0 0 auto;padding:0;border:0;border-radius:50%;background:var(--alt);color:var(--fg);cursor:pointer}
+.shelf-toggle[hidden]{display:none}
+.shelf-toggle:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.shelf-toggle::before{content:"";width:11px;height:13px;background:linear-gradient(90deg,currentColor 36%,transparent 36% 64%,currentColor 64%)}
+.shelf-toggle.is-paused::before{width:12px;margin-left:3px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+/* Icon names (src/skill-labels.ts), drawn like macOS Dock labels: a small bubble whose tail flows out of it. */
+.skill-label{
+  --bubble:#fff;
+  position:fixed;z-index:40;top:0;left:0;padding:6px 13px 7px;border-radius:11px;
+  background:var(--bubble);color:var(--fg);font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.015em;white-space:nowrap;
+  filter:drop-shadow(0 0 .5px rgba(0,0,0,.45)) drop-shadow(0 5px 12px rgba(0,0,0,.2));
+  pointer-events:none;visibility:hidden;opacity:0;transition:opacity .16s var(--ease),visibility .16s;
 }
-.about-portrait{
-  width:clamp(72px,12vw,112px);height:clamp(72px,12vw,112px);
-  border-radius:50%;object-fit:cover;object-position:50% 50%;
-  flex-shrink:0;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 8%,transparent);
+.skill-label.is-open{visibility:visible;opacity:1;transition-duration:.1s}
+.skill-label::after{
+  content:"";position:absolute;top:calc(100% - .5px);left:var(--tail);width:24px;height:8px;margin-left:-12px;
+  background:var(--bubble);clip-path:path("M0 0C6 0 8 7.5 12 7.5S18 0 24 0Z");
 }
-.about .acc{
-  margin-top:clamp(28px,4vw,48px);
-  max-width:980px;
+.skill-label.is-below::after{top:auto;bottom:calc(100% - .5px);transform:scaleY(-1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .skill-label{--bubble:#3a3a3c;filter:drop-shadow(0 0 .5px rgba(255,255,255,.5)) drop-shadow(0 5px 12px rgba(0,0,0,.6))}}
+:root[data-theme="dark"] .skill-label{--bubble:#3a3a3c;filter:drop-shadow(0 0 .5px rgba(255,255,255,.5)) drop-shadow(0 5px 12px rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:reduce){.skill-label{transition:none}}
+/* Desktop: stay in the text column. Phones run edge to edge. */
+@media (min-width:720px) and (prefers-reduced-motion:no-preference){
+  .shelf{width:min(1080px,100% - 2*clamp(20px,5vw,40px));margin-inline:auto}
 }
-
-/* ---- Accordion rows ---- */
-.acc-row{border-top:1px solid var(--line)}
-.acc-row:last-child{border-bottom:1px solid var(--line)}
-
-.acc-head{
-  width:100%;display:flex;align-items:center;gap:clamp(12px,2vw,16px);
-  padding:clamp(22px,3.2vw,28px) 0;
-  min-height:44px;
-  background:none;border:0;color:inherit;
-  font:inherit;text-align:left;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.acc-head:focus-visible{
-  outline:2px solid var(--fg);
-  outline-offset:3px;
-  border-radius:4px;
-}
-.acc-name{
-  font-size:clamp(22px,3.2vw,34px);
-  font-weight:600;letter-spacing:-.02em;line-height:1.15;
-}
-.acc-hint{
-  margin-left:auto;
-  color:var(--fg2);
-  font-size:.95rem;
-  letter-spacing:-.01em;
-  line-height:1.3;
-  text-align:right;
-  max-width:46%;
-  transition:opacity .3s var(--ease);
-}
-.acc-head[aria-expanded="true"] .acc-hint{opacity:0}
-
-/* plus → minus */
-.acc-icon{position:relative;width:20px;height:20px;flex:none}
-.acc-icon::before,
-.acc-icon::after{
-  content:"";position:absolute;left:2px;right:2px;top:9px;height:2px;
-  background:currentColor;border-radius:2px;
-  transition:transform .4s var(--ease);
-}
-.acc-icon::after{transform:rotate(90deg)}
-.acc-head[aria-expanded="true"] .acc-icon::after{transform:rotate(0)}
-
-/* height via grid rows (no JS measure) */
-.acc-panel{
-  display:grid;
-  grid-template-rows:0fr;
-  transition:grid-template-rows .45s var(--ease);
-}
-.acc-head[aria-expanded="true"] + .acc-panel{
-  grid-template-rows:1fr;
-}
-.acc-clip{overflow:hidden;min-height:0}
-.acc-body{padding-bottom:clamp(28px,4vw,40px)}
-
-.acc-body h3{
-  font-size:clamp(22px,3.2vw,34px);
-  line-height:1.12;font-weight:600;letter-spacing:-.02em;
-  margin:0 0 clamp(16px,2.5vw,22px);
-  max-width:22ch;
-  color:var(--fg);
-}
-.acc-body p{
-  margin:0;
-  max-width:56ch;
-  font-size:clamp(16px,1.6vw,17px);
-  line-height:1.47;letter-spacing:-.016em;
-  color:var(--fg2);
-}
-
-.acc-stats{
-  display:flex;flex-wrap:wrap;gap:20px 48px;
-  margin:0 0 clamp(16px,2.5vw,22px);
-}
-.acc-num{
-  font-size:clamp(36px,5.5vw,64px);
-  line-height:1;font-weight:600;letter-spacing:-.035em;
-  color:var(--fg);
-  font-variant-numeric:tabular-nums;
-  font-feature-settings:"tnum" 1;
-}
-.acc-lab{
-  color:var(--fg2);
-  font-size:.95rem;margin-top:6px;letter-spacing:-.01em;
-}
-.acc-lab--tight{margin-bottom:18px}
-
-.acc-sk{
-  display:grid;
-  grid-template-columns:minmax(7rem,140px) 1fr;
-  gap:6px 20px;
-  padding:14px 0;
-  border-top:1px solid var(--line);
-}
-.acc-sk:first-child{border-top:0;padding-top:0}
-.acc-k{
-  color:var(--fg2);
-  font-size:.95rem;padding-top:5px;letter-spacing:-.01em;
-}
-.acc-chips{display:flex;flex-wrap:wrap;gap:8px}
-.acc-chips span{
-  font-size:.92rem;padding:5px 13px;
-  border-radius:999px;
-  border:1px solid var(--line);
-  color:var(--fg);
-  letter-spacing:-.01em;
-}
-
-@media (max-width:860px){
-  .acc-hint{max-width:42%}
-  .acc-stats{gap:18px 36px}
-}
-
-@media (max-width:640px){
-  .acc-sk{grid-template-columns:1fr}
-  .acc-k{padding-top:0}
-  .acc-head{padding:clamp(20px,5vw,24px) 0;gap:10px}
-  .acc-hint{
-    font-size:.82rem;
-    max-width:38%;
-  }
-  .acc-stats{gap:16px 28px}
-}
-
-@media (max-width:420px){
-  /* Prefer name + icon on very narrow phones */
-  .acc-hint{display:none}
-}
-
 @media (prefers-reduced-motion:reduce){
-  .acc-panel,
-  .acc-icon::before,
-  .acc-icon::after,
-  .acc-hint{transition:none}
+  .shelf,.shelf.is-moving{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);max-width:1140px;margin-inline:auto;padding:0 20px 20px;overflow:visible}
+  .shelf .shelf-row,.shelf ul{display:contents}
+  .shelf li{margin:0}
+  .shelf ul[aria-hidden],.shelf-toggle{display:none}
 }
+.fact-term{color:var(--fg2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(40px,6vw,88px);margin-top:clamp(40px,5vw,64px)}
+.facts>div{border-top:1px solid var(--line);padding-top:16px}
+.facts h3{font-size:22px;letter-spacing:-.025em;margin:6px 0}
+.facts p:last-child{color:var(--fg2)}
+@media (max-width:719px){.facts{grid-template-columns:1fr}}

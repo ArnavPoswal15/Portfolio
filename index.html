@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#fbfbfd;--fg:#1d1d1f;--nav:rgba(251,251,253,.72);--line:rgba(0,0,0,.12)} html{color-scheme:light dark;background-color:var(--bg)} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} html:not([data-theme=light]),body,.hero{background-color:#000} } :root[data-theme=dark]{--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} body{margin:0;background:var(--bg);color:var(--fg)} .hero{background:var(--bg)} nav[aria-label=Primary]{position:sticky;z-index:50;height:52px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)} .cs-hero--t1{background:#000;color:#f5f5f7} .cs-hero--t2{background:#f5f5f7;color:#1d1d1f} .cs-hero--t3{background:#ece3d6;color:#1d1d1f} .cs-hero--t4{background:#3a231c;color:#f6f1e6} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]) .cs-hero--t1{background:#1d1d1f} } :root[data-theme=dark] .cs-hero--t1{background:#1d1d1f}</style>
+<style>:root{--bg:#fbfbfd;--fg:#1d1d1f;--nav:rgba(251,251,253,.72);--line:rgba(0,0,0,.12)} html{color-scheme:light dark;background-color:var(--bg)} :root[data-theme=light]{color-scheme:light} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} } :root[data-theme=dark]{--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} body{margin:0;background:var(--bg);color:var(--fg)} .hero{background:var(--bg)} nav[aria-label=Primary]{position:sticky;z-index:50;height:52px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)} .cs-hero{background:var(--tone);color:var(--on-tone)} .tone--t1{--tone:#1d1d1f;--on-tone:#f5f5f7} .tone--t2{--tone:#0b5bd0;--on-tone:#fff} .tone--t3{--tone:#c8322b;--on-tone:#fff} .tone--t4{--tone:#f5b83d;--on-tone:#2a1a08}</style>
 <link rel="stylesheet" href="/src/styles/index.css">
 <link rel="stylesheet" href="/src/styles/view-transitions.css">
 <script src="/Portfolio/page-bootstrap.js"></script>
@@ -45,11 +45,18 @@
 
 <nav aria-label="Primary">
   <div class="wrap">
-    <b>Arnav Poswal</b>
+    <b>Arnav<span class="surname"> Poswal</span></b>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="theme-item">
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg>
+        </button>
+      </li>
     </ul>
   </div>
 </nav>
@@ -57,7 +64,8 @@
 
 <main>
 <section class="hero" id="top">
-  <div class="wrap hero-in">
+  <div class="wrap">
+    <img class="memoji hero-memoji" src="home/memoji-wave.webp" alt="Memoji of Arnav waving" width="1012" height="1280" decoding="async" fetchpriority="high">
     <h1>
       <span class="line"><span>Thoughtful software.</span></span>
       <span class="line muted"><span>Obsessively crafted.</span></span>
@@ -70,244 +78,162 @@
   </div>
 </section>
 
-<section class="statement" aria-label="Philosophy">
-  <div class="wrap">
-    <p data-split>Good infrastructure is invisible. Nobody notices the pipeline that never drops a log, or the checkout that never oversells. I build the things people only notice when they are missing.</p>
-  </div>
-</section>
-
 <section class="work" id="work">
   <div class="wrap">
     <h2>Selected work.</h2>
     <p class="lead">Four projects, from a distributed order platform to computer vision.</p>
-    <div class="work-split">
-    <ul class="work-list" id="list">
-        <li><a href="work/orderflow.html" data-work-tile="orderflow" data-i="0">
-          <span class="t">OrderFlow</span><span class="go more" aria-hidden="true"></span>
-          <span class="s">Three services coordinating through Kafka</span></a></li>
-        <li><a href="work/focusfleet.html" data-work-tile="focusfleet" data-i="1">
-          <span class="t">FocusFleet</span><span class="go more" aria-hidden="true"></span>
-          <span class="s">Driver fatigue detection from a live camera</span></a></li>
-        <li><a href="work/fraud-call.html" data-work-tile="fraud-call" data-i="2">
-          <span class="t">Fraud Detection</span><span class="go more" aria-hidden="true"></span>
-          <span class="s">Transformer-based fraud detection on text and speech</span></a></li>
-        <li><a href="work/folio.html" data-work-tile="folio" data-i="3">
-          <span class="t">Folio</span><span class="go more" aria-hidden="true"></span>
-          <span class="s">A journal app with page curls and Apple Pencil ink</span></a></li>
-    </ul>
-    <div class="stack" id="stack">
-      <a class="card c-graphite" style="--i:0" href="work/orderflow.html" data-work-tile="orderflow" data-i="0"><div class="face">
-        <div class="top">
-          <svg class="nfc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 15.5a5 5 0 0 0 0-7"/><path d="M12 18a9 9 0 0 0 0-12"/><path d="M15.5 20.5a13 13 0 0 0 0-17"/></svg>
-        </div>
-        <div class="body">
-          <div class="info">
-            <p class="desc">Three independent services coordinating through Kafka. Failed payments release stock and trigger refunds.</p>
-            <div class="tags"><span>Kafka</span><span>Microservices</span></div>
-          </div>
-          <div class="side">
-            <div class="cover"><svg class="art" viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="1.4">
-              <rect x="6" y="34" width="36" height="28" rx="6"/>
-              <rect x="70" y="8" width="10" height="80" rx="5" fill="currentColor" fill-opacity=".18"/>
-              <rect x="118" y="10" width="36" height="28" rx="6"/>
-              <rect x="118" y="58" width="36" height="28" rx="6"/>
-              <path class="flow" d="M42 48H70"/><path class="flow" d="M80 24H118"/><path class="flow" d="M80 72H118"/>
-              <text x="24" y="51.5" font-size="8" text-anchor="middle" stroke="none">order</text>
-              <text x="136" y="27.5" font-size="8" text-anchor="middle" stroke="none">pay</text>
-              <text x="136" y="75.5" font-size="8" text-anchor="middle" stroke="none">stock</text>
-              <circle cx="75" cy="30" r="1.6" fill="currentColor" stroke="none"/><circle cx="75" cy="48" r="1.6" fill="currentColor" stroke="none"/><circle cx="75" cy="66" r="1.6" fill="currentColor" stroke="none"/>
-            </svg></div>
-            <span class="open more">View project</span>
+    <div class="panels">
+      <article class="panel panel--wide tone--t1" data-vt="orderflow">
+        <div class="panel-copy">
+          <h3>OrderFlow</h3>
+          <p>When a payment fails, the order undoes itself. Three services, coordinating through Kafka.</p>
+          <div class="panel-links">
+            <a class="panel-main" href="work/orderflow.html" data-work-tile="orderflow">Case study<span class="vh">: OrderFlow</span></a>
+            <a class="panel-more more" href="https://github.com/ArnavPoswal15/orderflow-platform" target="_blank" rel="noopener">GitHub<span class="vh"> for OrderFlow</span></a>
           </div>
         </div>
-        <div class="foot">
-          <span class="name">OrderFlow</span>
-          <span class="sub">•••• 0001 · Distributed systems</span>
-        </div>
-      </div></a>
-      <a class="card c-blue" style="--i:1" href="work/focusfleet.html" data-work-tile="focusfleet" data-i="1"><div class="face">
-        <div class="top">
-          <svg class="nfc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 15.5a5 5 0 0 0 0-7"/><path d="M12 18a9 9 0 0 0 0-12"/><path d="M15.5 20.5a13 13 0 0 0 0-17"/></svg>
-        </div>
-        <div class="body">
-          <div class="info">
-            <p class="desc">Driver fatigue detection from a live camera, rebuilt from a Gradio prototype into Next.js and FastAPI.</p>
-            <div class="tags"><span>Next.js</span><span>FastAPI</span><span>Vision</span></div>
-          </div>
-          <div class="side">
-            <div class="cover"><svg class="art" viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="1.4">
-              <path d="M10 22V12a4 4 0 0 1 4-4h10M136 8h10a4 4 0 0 1 4 4v10M150 74v10a4 4 0 0 1-4 4h-10M24 88H14a4 4 0 0 1-4-4V74" stroke-linecap="round"/>
-              <ellipse cx="80" cy="42" rx="19" ry="24"/>
-              <ellipse class="eye" cx="72" cy="37" rx="4" ry="2.4" fill="currentColor" stroke="none"/>
-              <ellipse class="eye" cx="88" cy="37" rx="4" ry="2.4" fill="currentColor" stroke="none"/>
-              <path d="M73 53q7 4 14 0" stroke-linecap="round"/>
-              <circle class="live" cx="20" cy="18" r="2.4" fill="currentColor" stroke="none"/>
-              <text x="26" y="20.5" font-size="7" stroke="none">LIVE</text>
-              <rect x="22" y="76" width="116" height="5" rx="2.5" fill="currentColor" fill-opacity=".25" stroke="none"/>
-              <rect class="meter" x="22" y="76" width="116" height="5" rx="2.5" fill="currentColor" stroke="none"/>
-            </svg></div>
-            <span class="open more">View project</span>
+        <ol class="rollback" aria-label="How OrderFlow recovers from a failed payment">
+          <li class="n1"><span>Order placed</span></li><li class="n2"><span>Stock reserved</span></li><li class="n3 fail"><span>Payment fails</span></li>
+          <li class="n4 undo"><span>Stock released</span></li><li class="n5 undo"><span>Customer refunded</span></li>
+          <li class="note">Rolled back automatically</li>
+        </ol>
+      </article>
+      <article class="panel panel--half tone--t2" data-vt="focusfleet">
+        <div class="panel-copy">
+          <h3>FocusFleet</h3>
+          <p>Watches a driver’s eyes, and knows a blink from sleep.</p>
+          <div class="panel-links">
+            <a class="panel-main" href="work/focusfleet.html" data-work-tile="focusfleet">Case study<span class="vh">: FocusFleet</span></a>
+            <a class="panel-more more" href="https://huggingface.co/spaces/ArnavPoswal15/FocusFleet" target="_blank" rel="noopener">Live demo<span class="vh"> for FocusFleet</span></a>
           </div>
         </div>
-        <div class="foot">
-          <span class="name">FocusFleet</span>
-          <span class="sub">•••• 0002 · Computer vision</span>
-        </div>
-      </div></a>
-      <a class="card c-red" style="--i:2" href="work/fraud-call.html" data-work-tile="fraud-call" data-i="2"><div class="face">
-        <div class="top">
-          <svg class="nfc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 15.5a5 5 0 0 0 0-7"/><path d="M12 18a9 9 0 0 0 0-12"/><path d="M15.5 20.5a13 13 0 0 0 0-17"/></svg>
-        </div>
-        <div class="body">
-          <div class="info">
-            <p class="desc">Transformer-based fraud detection across text and speech, about 95% accuracy on held-out transcripts.</p>
-            <div class="tags"><span>Transformers</span><span>NLP</span><span>Speech</span></div>
-          </div>
-          <div class="side">
-            <div class="cover"><svg class="art" viewBox="0 0 160 96" fill="currentColor" stroke="none">
-              <rect class="bar" style="--d:0ms" x="10.0" y="44.0" width="5" height="20" rx="2.5"/><rect class="bar" style="--d:70ms" x="19.3" y="37.0" width="5" height="34" rx="2.5"/><rect class="bar" style="--d:140ms" x="28.6" y="29.0" width="5" height="50" rx="2.5"/><rect class="bar" style="--d:210ms" x="37.9" y="40.0" width="5" height="28" rx="2.5"/><rect class="bar" style="--d:280ms" x="47.2" y="26.0" width="5" height="56" rx="2.5"/><rect class="bar" style="--d:350ms" x="56.5" y="34.5" width="5" height="39" rx="2.5"/><rect class="bar" style="--d:420ms" x="65.8" y="43.0" width="5" height="22" rx="2.5"/><rect class="bar" style="--d:490ms" x="75.1" y="30.0" width="5" height="48" rx="2.5"/><rect class="bar" style="--d:560ms" x="84.4" y="38.5" width="5" height="31" rx="2.5"/><rect class="bar" style="--d:630ms" x="93.7" y="27.5" width="5" height="53" rx="2.5"/><rect class="bar" style="--d:700ms" x="103.0" y="41.5" width="5" height="25" rx="2.5"/><rect class="bar" style="--d:770ms" x="112.3" y="33.0" width="5" height="42" rx="2.5"/><rect class="bar" style="--d:840ms" x="121.6" y="45.5" width="5" height="17" rx="2.5"/><rect class="bar" style="--d:910ms" x="130.9" y="36.0" width="5" height="36" rx="2.5"/><rect class="bar" style="--d:980ms" x="140.2" y="40.0" width="5" height="28" rx="2.5"/>
-              <rect x="104" y="8" width="46" height="18" rx="9" fill-opacity=".22"/>
-              <text x="127" y="20.5" font-size="10" font-weight="700" text-anchor="middle">95%</text>
-            </svg></div>
-            <span class="open more">View project</span>
-          </div>
-        </div>
-        <div class="foot">
-          <span class="name">Fraud Detection</span>
-          <span class="sub">•••• 0003 · NLP &amp; speech</span>
-        </div>
-      </div></a>
-      <a class="card c-titanium" style="--i:3" href="work/folio.html" data-work-tile="folio" data-i="3"><div class="face">
-        <div class="top">
-          <svg class="nfc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 15.5a5 5 0 0 0 0-7"/><path d="M12 18a9 9 0 0 0 0-12"/><path d="M15.5 20.5a13 13 0 0 0 0-17"/></svg>
-        </div>
-        <div class="body">
-          <div class="info">
-            <p class="desc">A journal app with page curls, Apple Pencil ink, Firestore sync and Groq-backed dictation.</p>
-            <div class="tags"><span>Firestore</span><span>Groq</span><span>Apple Pencil</span></div>
-          </div>
-          <div class="side">
-            <div class="cover"><svg class="art" viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-              <path d="M36 6h88a4 4 0 0 1 4 4v58l-20 22H36a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="currentColor" fill-opacity=".08"/>
-              <path d="M128 68l-20 22V74a6 6 0 0 1 6-6z" fill="currentColor" fill-opacity=".25"/>
-              <path d="M44 20h44M44 29h60M44 38h36" opacity=".35"/>
-              <path class="ink" pathLength="1" stroke-width="2" d="M44 66c8-14 14 10 22-4s14-12 22-2 12-6 18-6"/>
-            </svg></div>
-            <span class="open more">View project</span>
+        <div class="drawing" role="img" aria-label="Drawing of how FocusFleet reads eye openness: a blink dips below the threshold and recovers, while eyes shut for two seconds are marked drowsy"><svg viewBox="0 0 480 312" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g stroke-width="4">
+    <path d="M22 48Q70 4 118 48Q70 92 22 48Z"/><circle cx="70" cy="48" r="15" fill="currentColor" stroke="none"/>
+    <path d="M192 48Q240 30 288 48Q240 90 192 48Z"/><path d="M225 41.500a15 15 0 1 0 30 0Z" fill="currentColor" stroke="none"/>
+    <path d="M362 46Q410 84 458 46M384 64l-7 11M410 68v13M436 64l7 11"/>
+  </g>
+  <path d="M0 226H480" stroke-width="2" stroke-dasharray="2 8" opacity=".6"/>
+  <path d="M322 160V290" stroke-width="2" opacity=".45"/>
+  <path d="M2 180C30 174 52 184 76 179C88 176 91 262 100 262S112 176 124 179C152 184 176 174 198 182C222 191 230 262 256 266C300 272 420 264 478 267" stroke-width="4"/>
+  <circle cx="322" cy="267.500" r="8" fill="currentColor" stroke="none"/>
+  <g fill="currentColor" stroke="none" font-size="22" font-weight="500" letter-spacing="-.3">
+    <g text-anchor="middle"><text x="70" y="124">Focused</text><text x="240" y="124">Warning</text><text x="410" y="124">Drowsy</text></g>
+    <g font-size="20" font-weight="400"><text x="100" y="298" text-anchor="middle">A blink</text><text x="336" y="298">2 seconds shut</text></g>
+  </g>
+</svg></div>
+      </article>
+      <article class="panel panel--half tone--t4" data-vt="folio">
+        <div class="panel-copy">
+          <h3>Folio</h3>
+          <p>A journal that opens, and turns, like a real book.</p>
+          <div class="panel-links">
+            <a class="panel-main" href="work/folio.html" data-work-tile="folio">Case study<span class="vh">: Folio</span></a>
+            <a class="panel-more more" href="https://folio-journal-book.ai.studio/" target="_blank" rel="noopener">Open the app<span class="vh"> for Folio</span></a>
           </div>
         </div>
-        <div class="foot">
-          <span class="name">Folio</span>
-          <span class="sub">•••• 0004 · iPad journal app</span>
+        <div class="shot-frame"><img src="home/folio.webp" alt="Folio journal open to a handwritten entry on dark, dotted paper" width="1300" height="867" loading="lazy" decoding="async"></div>
+      </article>
+      <article class="panel panel--wide tone--t3" data-vt="fraud-call">
+        <div class="panel-copy">
+          <h3>Fraud Detection</h3>
+          <p>Reads a call transcript and decides whether it is a scam.</p>
+          <div class="panel-links">
+            <a class="panel-main" href="work/fraud-call.html" data-work-tile="fraud-call">Case study<span class="vh">: Fraud Detection</span></a>
+            <a class="panel-more more" href="https://github.com/ArnavPoswal15/Fraud-Call-Detection" target="_blank" rel="noopener">GitHub<span class="vh"> for Fraud Detection</span></a>
+          </div>
         </div>
-      </div></a>
+        <div class="tally">
+          <p class="tally-top"><strong>95%</strong> <span>accurate on 21 recordings it was never trained on</span></p>
+          <div class="tally-row"><p><span>Scam calls</span> <span>10 of 10 caught</span></p><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="tally-row"><p><span>Normal calls</span> <span>10 of 11 cleared</span></p><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i></div></div>
+        </div>
+      </article>
     </div>
   </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="wrap">
+    <h2>Experience.</h2>
+    <p class="lead">Software developer since March 2025.</p>
+    <dl class="figures">
+      <div><dt>of logs a day through the ELK pipeline I built</dt><dd>20 GB</dd></div>
+      <div><dt>services feeding that pipeline</dt><dd>18</dd></div>
+      <div><dt>fewer manual uploads</dt><dd>70%</dd></div>
+    </dl>
+    <p class="experience-body">Most of my week is backend work—REST APIs and the services behind them—on a vehicle-management platform and a pet-health product. I ship RAG and agent features there too when the product needs them. With one teammate, I moved company CI from Jenkins to GitHub Actions.</p>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="wrap">
-    <div class="about-intro">
-      <img
-        class="about-portrait"
-        src="arnav-portrait.jpg"
-        alt="Portrait of Arnav Poswal"
-        width="800"
-        height="800"
-        loading="lazy"
-        decoding="async"
-      />
-      <h2>About.</h2>
+    <h2>About.</h2>
+    <p class="about-lead">Outside work, I’m usually building something on my Mac or learning about AI and distributed systems.</p>
+  </div>
+  <div class="shelf" data-shelf>
+    <div class="shelf-row">
+      <ul>
+        <li><img src="home/skills/java.svg" alt="Java" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/spring-boot.svg" alt="Spring Boot" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/kafka.svg" alt="Kafka" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/postgresql.svg" alt="PostgreSQL" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/typescript.svg" alt="TypeScript" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/python.svg" alt="Python" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/redis.svg" alt="Redis" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/nodejs.svg" alt="Node.js" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/sql.svg" alt="SQL" width="116" height="116" fetchpriority="low" decoding="async"></li>
+      </ul>
     </div>
-    <div class="acc">
-    <div class="acc-row">
-      <button type="button" class="acc-head" aria-expanded="true" aria-controls="acc-exp">
-        <span class="acc-name">Experience</span>
-        <span class="acc-hint">Software developer · 2025</span>
-        <span class="acc-icon" aria-hidden="true"></span>
-      </button>
-      <div class="acc-panel" id="acc-exp" role="region">
-        <div class="acc-clip"><div class="acc-body">
-          <h3>Software developer since March 2025.</h3>
-          <div class="acc-stats" aria-label="Selected impact">
-            <div>
-              <div class="acc-num">20 GB</div>
-              <div class="acc-lab">logs a day · 18 services</div>
-            </div>
-            <div>
-              <div class="acc-num">70%</div>
-              <div class="acc-lab">fewer manual uploads</div>
-            </div>
-          </div>
-          <p>Most of my week is backend work—REST APIs and the services behind them—on a vehicle-management platform and a pet-health product. I ship RAG and agent features there too when the product needs them. Built our ELK logging pipeline and, with one teammate, moved company CI from Jenkins to GitHub Actions.</p>
-        </div></div>
-      </div>
+    <div class="shelf-row">
+      <ul>
+        <li><img src="home/skills/react.svg" alt="React" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/docker.svg" alt="Docker" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/grafana.svg" alt="Grafana" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/anthropic.svg" alt="Anthropic" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/rag.svg" alt="RAG" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/nextjs.svg" alt="Next.js" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/fastapi.svg" alt="FastAPI" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/llamaindex.svg" alt="LlamaIndex" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/firebase.svg" alt="Firebase" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/openai.svg" alt="OpenAI" width="116" height="116" fetchpriority="low" decoding="async"></li>
+      </ul>
     </div>
-
-    <div class="acc-row">
-      <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-skills">
-        <span class="acc-name">Skills</span>
-        <span class="acc-hint">Languages, backend, AI, cloud</span>
-        <span class="acc-icon" aria-hidden="true"></span>
-      </button>
-      <div class="acc-panel" id="acc-skills" role="region" inert>
-        <div class="acc-clip"><div class="acc-body">
-          <div class="acc-sk">
-            <div class="acc-k">Languages</div>
-            <div class="acc-chips"><span>Java</span><span>TypeScript</span><span>Python</span><span>SQL</span></div>
-          </div>
-          <div class="acc-sk">
-            <div class="acc-k">Backend</div>
-            <div class="acc-chips"><span>Spring Boot</span><span>Node.js</span><span>Kafka</span><span>PostgreSQL</span><span>Redis</span></div>
-          </div>
-          <div class="acc-sk">
-            <div class="acc-k">AI</div>
-            <div class="acc-chips"><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>Anthropic</span><span>OpenAI</span></div>
-          </div>
-          <div class="acc-sk">
-            <div class="acc-k">Cloud &amp; DevOps</div>
-            <div class="acc-chips"><span>AWS</span><span>Docker</span><span>GitHub Actions</span><span>ELK</span><span>Grafana</span></div>
-          </div>
-        </div></div>
-      </div>
-    </div>
-
-    <div class="acc-row">
-      <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-edu">
-        <span class="acc-name">Education</span>
-        <span class="acc-hint">B.Tech · 8.33 CGPA</span>
-        <span class="acc-icon" aria-hidden="true"></span>
-      </button>
-      <div class="acc-panel" id="acc-edu" role="region" inert>
-        <div class="acc-clip"><div class="acc-body">
-          <h3>B.Tech, Computer Science</h3>
-          <div class="acc-num">8.33</div>
-          <div class="acc-lab acc-lab--tight">CGPA</div>
-          <p>SRM University, Chennai · 2021–2025</p>
-        </div></div>
-      </div>
-    </div>
-
-    <div class="acc-row">
-      <button type="button" class="acc-head" aria-expanded="false" aria-controls="acc-com">
-        <span class="acc-name">Community</span>
-        <span class="acc-hint">SRM Tech Club</span>
-        <span class="acc-icon" aria-hidden="true"></span>
-      </button>
-      <div class="acc-panel" id="acc-com" role="region" inert>
-        <div class="acc-clip"><div class="acc-body">
-          <h3>SRM Tech Club</h3>
-          <p>Organized the club’s AI workshop and mentored students through project work—more than 50 peers over the year.</p>
-        </div></div>
-      </div>
+    <div class="shelf-row">
+      <ul>
+        <li><img src="home/skills/terminal.svg" alt="Terminal" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/elk.svg" alt="ELK" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/langgraph.svg" alt="LangGraph" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/github.svg" alt="GitHub" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/aws.svg" alt="AWS" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/rl-environments.svg" alt="RL environments" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/langchain.svg" alt="LangChain" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/tailwind-css.svg" alt="Tailwind CSS" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/hugging-face.svg" alt="Hugging Face" width="116" height="116" fetchpriority="low" decoding="async"></li>
+        <li><img src="home/skills/github-actions.svg" alt="GitHub Actions" width="116" height="116" fetchpriority="low" decoding="async"></li>
+      </ul>
     </div>
   </div>
+  <div class="wrap">
+    <button class="shelf-toggle" type="button" aria-label="Pause the skill icons" data-shelf-toggle hidden></button>
+    <div class="facts">
+      <div>
+        <p class="fact-term">Education</p>
+        <h3>B.Tech, Computer Science</h3>
+        <p>SRM University, Chennai · 2021–2025 · 8.33 CGPA</p>
+      </div>
+      <div>
+        <p class="fact-term">Community</p>
+        <h3>SRM Tech Club</h3>
+        <p>Organized the club’s AI workshop and mentored students through project work—more than 50 peers over the year.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap contact-inner">
+    <img class="memoji contact-memoji" src="home/memoji-smile.webp" alt="Memoji of Arnav smiling" width="708" height="984" decoding="async" loading="lazy">
     <h2>Let’s talk.</h2>
     <p class="contact-sub">Open to conversations about backend and AI engineering.</p>
 

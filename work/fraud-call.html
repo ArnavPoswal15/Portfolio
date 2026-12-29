@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fraud Call Detection – Case study – Arnav Poswal</title>
+<title>Fraud Detection – Case study – Arnav Poswal</title>
 <meta name="description" content="Classify phone-call transcripts as fraud or normal with IBM Watson Speech to Text, text normalization, and fine-tuned XLNet—95% on 21 held-out recordings; offline evaluation, not live call blocking.">
 <link rel="canonical" href="https://arnavposwal15.github.io/Portfolio/work/fraud-call.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Arnav Poswal">
-<meta property="og:title" content="Fraud Call Detection – Case study – Arnav Poswal">
+<meta property="og:title" content="Fraud Detection – Case study – Arnav Poswal">
 <meta property="og:description" content="Classify phone-call transcripts as fraud or normal with IBM Watson Speech to Text, text normalization, and fine-tuned XLNet—95% on 21 held-out recordings; offline evaluation, not live call blocking.">
 <meta property="og:url" content="https://arnavposwal15.github.io/Portfolio/work/fraud-call.html">
 <meta property="og:image" content="https://arnavposwal15.github.io/Portfolio/og.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Arnav Poswal: Thoughtful software. Obsessively crafted.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fraud Call Detection – Case study – Arnav Poswal">
+<meta name="twitter:title" content="Fraud Detection – Case study – Arnav Poswal">
 <meta name="twitter:description" content="Classify phone-call transcripts as fraud or normal with IBM Watson Speech to Text, text normalization, and fine-tuned XLNet—95% on 21 held-out recordings; offline evaluation, not live call blocking.">
 <meta name="twitter:image" content="https://arnavposwal15.github.io/Portfolio/og.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/Portfolio/favicon-32.png?v=4">
@@ -27,8 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#fbfbfd;--fg:#1d1d1f;--nav:rgba(251,251,253,.72);--line:rgba(0,0,0,.12)} html{color-scheme:light dark;background-color:var(--bg)} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} html:not([data-theme=light]),body,.hero{background-color:#000} } :root[data-theme=dark]{--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} body{margin:0;background:var(--bg);color:var(--fg)} .hero{background:var(--bg)} nav[aria-label=Primary]{position:sticky;z-index:50;height:52px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)} .cs-hero--t1{background:#000;color:#f5f5f7} .cs-hero--t2{background:#f5f5f7;color:#1d1d1f} .cs-hero--t3{background:#ece3d6;color:#1d1d1f} .cs-hero--t4{background:#3a231c;color:#f6f1e6} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]) .cs-hero--t1{background:#1d1d1f} } :root[data-theme=dark] .cs-hero--t1{background:#1d1d1f}</style>
+<style>:root{--bg:#fbfbfd;--fg:#1d1d1f;--nav:rgba(251,251,253,.72);--line:rgba(0,0,0,.12)} html{color-scheme:light dark;background-color:var(--bg)} :root[data-theme=light]{color-scheme:light} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} } :root[data-theme=dark]{--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} body{margin:0;background:var(--bg);color:var(--fg)} .hero{background:var(--bg)} nav[aria-label=Primary]{position:sticky;z-index:50;height:52px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)} .cs-hero{background:var(--tone);color:var(--on-tone)} .tone--t1{--tone:#1d1d1f;--on-tone:#f5f5f7} .tone--t2{--tone:#0b5bd0;--on-tone:#fff} .tone--t3{--tone:#c8322b;--on-tone:#fff} .tone--t4{--tone:#f5b83d;--on-tone:#2a1a08}</style>
 <link rel="stylesheet" href="/src/styles/site.css">
+<link rel="stylesheet" href="/src/styles/visuals.css">
+<link rel="stylesheet" href="/src/styles/experience.css">
 <link rel="stylesheet" href="/src/styles/case-study.css">
 <link rel="stylesheet" href="/src/styles/view-transitions.css">
 <script src="/Portfolio/page-bootstrap.js"></script>
@@ -46,52 +48,91 @@
 
 <nav aria-label="Primary">
   <div class="wrap">
-    <a href="../index.html"><b>Arnav Poswal</b></a>
+    <a href="../index.html"><b>Arnav<span class="surname"> Poswal</span></b></a>
     <ul>
       <li><a href="../index.html" data-scroll-target="work">Work</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
       <li><a href="../index.html#about">About</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
+      <li class="theme-item">
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg>
+        </button>
+      </li>
     </ul>
   </div>
 </nav>
 
 
-<main class="case-study">
-  <header class="cs-hero cs-hero--t3" style="view-transition-name: fraud-call">
+<main class="case-study tone--t3">
+  <header class="cs-hero" style="view-transition-name: fraud-call">
     <div class="wrap cs-hero-in">
-      <h1>Fraud Call Detection</h1>
+      <div class="cs-hero-copy">
+        <h1>Fraud Detection</h1>
+        <p>Reads a call transcript and decides whether it is a scam.</p>
+        <div class="panel-links">
+          <a class="panel-main" href="https://github.com/ArnavPoswal15/Fraud-Call-Detection" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="panel-more more" href="https://colab.research.google.com/github/ArnavPoswal15/Fraud-Call-Detection/blob/main/AIFraudCall.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+        </div>
+      </div>
+      <div class="tally">
+          <p class="tally-top"><strong>95%</strong> <span>accurate on 21 recordings it was never trained on</span></p>
+          <div class="tally-row"><p><span>Scam calls</span> <span>10 of 10 caught</span></p><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="tally-row"><p><span>Normal calls</span> <span>10 of 11 cleared</span></p><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="miss"></i></div></div>
+        </div>
     </div>
   </header>
   <div class="wrap">
-    <p class="case-intro lede">Scam-call classification on IBM Watson transcripts: normalize utterances, score with fine-tuned XLNet, and report accuracy on a held-out recording set—not live telephony or in-call blocking.</p>
-    <p class="case-intro stack">Python, IBM Watson Speech to Text, XLNet (<code>xlnet-base-cased</code>), scikit-learn, Google Colab · <a href="https://github.com/ArnavPoswal15/Fraud-Call-Detection">GitHub</a> · <a href="https://huggingface.co/ArnavPoswal15/xlnet-fraud-call">Hugging Face weights</a></p>
-
-    <section>
-      <h2>Context</h2>
-      <p>This was my B.Tech <strong>minor project</strong> in the <strong>7th semester</strong>: build a pipeline that reads call transcripts and labels them fraud or not fraud. The goal was to learn speech-to-text integration, text normalization, and transformer fine-tuning—not to ship real-time call blocking.</p>
-      <p>Evaluation uses pre-transcribed JSON from IBM Watson on a fixed set of recordings. You can rerun the notebook on Colab without retraining—the checkpoint downloads from Hugging Face.</p>
+    <section class="case-intro">
+      <p class="lede">Scam-call classification on IBM Watson transcripts: normalize utterances, score with fine-tuned XLNet, and report accuracy on a held-out recording set—not live telephony or in-call blocking.</p>
+      <ul class="stack-icons" aria-label="Main tools">
+        <li><img src="../home/skills/python.svg" alt="Python" width="64" height="64" decoding="async"></li>
+        <li><img src="../home/skills/hugging-face.svg" alt="Hugging Face" width="64" height="64" decoding="async"></li>
+      </ul>
+      <p class="stack">Python, IBM Watson Speech to Text, XLNet (<code>xlnet-base-cased</code>), scikit-learn, Google Colab</p>
     </section>
+  </div>
 
-    <section>
-      <h2>Problem</h2>
-      <p>Scam calls reuse themes—tax debt, account suspension, urgent wire transfers—but the exact wording changes every week. Keyword lists miss paraphrases and polite framing.</p>
-      <p>The model needs context from full utterances after normalization: contractions expanded, stopwords trimmed, lemmas aligned with the training vocabulary in <code>NLP_txt/</code>.</p>
+  <div class="wrap">
+    <section class="split">
+      <h2>Context.</h2>
+      <div>
+        <p>This was my B.Tech <strong>minor project</strong> in the <strong>7th semester</strong>: build a pipeline that reads call transcripts and labels them fraud or not fraud. The goal was to learn speech-to-text integration, text normalization, and transformer fine-tuning—not to ship real-time call blocking.</p>
+        <p>Evaluation uses pre-transcribed JSON from IBM Watson on a fixed set of recordings. You can rerun the notebook on Colab without retraining—the checkpoint downloads from Hugging Face.</p>
+      </div>
     </section>
+  </div>
 
-    <section>
-      <h2>Pipeline</h2>
-      <p>Audio (or existing Watson JSON in <code>SpeechToText/json/</code>) flows through IBM Watson Speech to Text with speaker labels. The notebook normalizes each transcript, then runs a two-class XLNet head fine-tuned from <code>xlnet-base-cased</code>.</p>
-      <p>Training mixes scraped scam-related tweets (fraud class) with Santa Barbara Corpus conversation excerpts (normal class)—see the repo README for how <code>Dataset.csv</code> is built. Ground truth for the 21 test recordings follows a simple filename rule: names containing <code>-</code> (e.g. <code>irs_tax-fraud.json</code>) are fraud; <code>SBC*.json</code> files are normal.</p>
+  <div class="wrap">
+    <section class="split">
+      <h2>Problem.</h2>
+      <div>
+        <p>Scam calls reuse themes—tax debt, account suspension, urgent wire transfers—but the exact wording changes every week. Keyword lists miss paraphrases and polite framing.</p>
+        <p>The model needs context from full utterances after normalization: contractions expanded, stopwords trimmed, lemmas aligned with the training vocabulary in <code>NLP_txt/</code>.</p>
+      </div>
     </section>
+  </div>
 
-    <section class="shots" aria-label="Screenshots">
-      <h2>Evaluation</h2>
+  <div class="wrap">
+    <section class="split">
+      <h2>Pipeline.</h2>
+      <div>
+        <p>Audio (or existing Watson JSON in <code>SpeechToText/json/</code>) flows through IBM Watson Speech to Text with speaker labels. The notebook normalizes each transcript, then runs a two-class XLNet head fine-tuned from <code>xlnet-base-cased</code>.</p>
+        <p>Training mixes scraped scam-related tweets (fraud class) with Santa Barbara Corpus conversation excerpts (normal class)—see the repo README for how <code>Dataset.csv</code> is built. Ground truth for the 21 test recordings follows a simple filename rule: names containing <code>-</code> (e.g. <code>irs_tax-fraud.json</code>) are fraud; <code>SBC*.json</code> files are normal.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="shots">
+      <h2>Evaluation.</h2>
       <figure class="shot shot--wide">
         <button class="shot-btn" type="button" aria-label="Open image: evaluation table" data-full-src="fraud-call/evaluation-table.png" data-full-webp="fraud-call/evaluation-table.webp">
           <picture><source type="image/webp" srcset="fraud-call/evaluation-table-1200w.webp" media="(min-width: 800px)"><source type="image/webp" srcset="fraud-call/evaluation-table.webp"><img src="fraud-call/evaluation-table.png" width="3024" height="1342" alt="Colab results table listing each test recording with predicted and actual fraud labels" loading="lazy" decoding="async"></picture>
           <span class="shot-hint" aria-hidden="true">⤢</span>
         </button>
-        <figcaption>Per-recording Colab output—20 of 21 correct (95.24%). One false positive: normal recording <code>SBC047</code> scored as fraud.</figcaption>
+        <figcaption>Per-recording Colab output—20 of 21 correct (95.24%). One false positive: normal recording <code>SBC025</code> scored as fraud.</figcaption>
       </figure>
       <figure class="shot shot--wide">
         <button class="shot-btn" type="button" aria-label="Open image: metrics summary" data-full-src="fraud-call/metrics.png" data-full-webp="fraud-call/metrics.webp">
@@ -101,7 +142,9 @@
         <figcaption>Confusion matrix plus summary bars—precision 0.91, recall 1.00, F1 0.95 on the same 21 recordings.</figcaption>
       </figure>
     </section>
+  </div>
 
+  <div class="wrap">
     <section class="specs">
       <article class="row">
         <h3>Speech to text and labels</h3>
@@ -113,38 +156,52 @@
       </article>
       <article class="row">
         <h3>Model and hosting</h3>
-        <p>Fine-tuned weights live on Hugging Face (<code>ArnavPoswal15/xlnet-fraud-call</code>). Colab downloads them by default; set <code>RETRAIN = True</code> in the notebook to fine-tune again on <code>Dataset.csv</code> (GPU recommended).</p>
+        <p>Fine-tuned weights live on Hugging Face (<a href="https://huggingface.co/ArnavPoswal15/xlnet-fraud-call"><code>ArnavPoswal15/xlnet-fraud-call</code></a>). Colab downloads them by default; set <code>RETRAIN = True</code> in the notebook to fine-tune again on <code>Dataset.csv</code> (GPU recommended).</p>
       </article>
     </section>
+  </div>
 
-    <section class="results">
-      <h2>Proof</h2>
-      <div class="callout">
-        <p class="metric">20/21 · 95.2% accurate</p>
-        <p>On <strong>21 test recordings</strong> (10 fraud, 11 normal), the model classified <strong>20 correctly</strong>. All 10 fraud calls were caught; one normal call (<code>SBC047</code>) was flagged as fraud—matching the README and the table above.</p>
-        <p class="note-line">The held-out set is small—one recording shifts accuracy by about 5%. Fraud training text came from tweets and normal text from conversation transcripts, so performance on other call types may differ. Fraud test transcripts tend to be shorter than normal ones.</p>
-      </div>
-    </section>
+  <section class="experience results">
+  <div class="wrap">
+    <h2>Proof.</h2>
+    <dl class="figures">
+      <div><dt>recordings labelled correctly</dt><dd>20 of 21</dd></div>
+      <div><dt>scam calls caught</dt><dd>10 of 10</dd></div>
+      <div><dt>normal call flagged by mistake</dt><dd>1</dd></div>
+    </dl>
+    <p class="experience-body">On <strong>21 test recordings</strong> (10 fraud, 11 normal), the model classified <strong>20 correctly</strong>. All 10 fraud calls were caught; one normal call (<code>SBC025</code>) was flagged as fraud—matching the README and the table above.</p>
+    <p class="experience-body note-line">The held-out set is small—one recording shifts accuracy by about 5%. Fraud training text came from tweets and normal text from conversation transcripts, so performance on other call types may differ. Fraud test transcripts tend to be shorter than normal ones.</p>
+    
+  </div>
+</section>
 
-    <section class="retro">
-      <h2>What I’d change next</h2>
+  <div class="wrap">
+    <section class="retro split">
+      <h2>What I’d change next.</h2>
       <ul>
         <li>Grow a larger held-out set with in-domain fraud audio transcripts, not only tweet-derived training text.</li>
         <li>Report confidence thresholds and calibration, not only argmax labels on 21 files.</li>
         <li>Avoid publishing raw third-party corpus text on a marketing page—link to the repo and Colab instead.</li>
-        <li>Seed training runs or document variance when &lt;code&gt;RETRAIN&lt;/code&gt; is enabled—the notebook notes unseeded runs drift slightly.</li>
+        <li>Seed training runs or document variance when <code>RETRAIN</code> is enabled—the notebook notes unseeded runs drift slightly.</li>
       </ul>
     </section>
+  </div>
 
+  <div class="wrap">
     <section class="next-project" aria-label="Next project">
       <p class="next-label">Next project</p>
       <a class="next-link" href="folio.html">
-        <span class="next-title">Folio</span>
-        <span class="next-desc">Book-like journal with Firestore sync and guarded voice dictation.</span>
-        <span class="more">Learn more</span>
+        <span>
+          <span class="next-title">Folio</span>
+          <span class="next-desc">Book-like journal with Firestore sync and guarded voice dictation.</span>
+          <span class="more">Learn more</span>
+        </span>
+        <svg class="next-logo" viewBox="0 0 120 120" width="168" height="168" fill="none" stroke="#2a1a08" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect width="120" height="120" fill="#f5b83d" stroke="none"/>
+  <path d="M60 42C50 33 37 31 25 33V83C37 81 50 83 60 92C70 83 83 81 95 83V33C83 31 70 33 60 42ZM60 42V90"/>
+</svg>
       </a>
     </section>
-
   </div>
 </main>
 

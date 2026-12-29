@@ -27,8 +27,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#fbfbfd;--fg:#1d1d1f;--nav:rgba(251,251,253,.72);--line:rgba(0,0,0,.12)} html{color-scheme:light dark;background-color:var(--bg)} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} html:not([data-theme=light]),body,.hero{background-color:#000} } :root[data-theme=dark]{--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} body{margin:0;background:var(--bg);color:var(--fg)} .hero{background:var(--bg)} nav[aria-label=Primary]{position:sticky;z-index:50;height:52px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)} .cs-hero--t1{background:#000;color:#f5f5f7} .cs-hero--t2{background:#f5f5f7;color:#1d1d1f} .cs-hero--t3{background:#ece3d6;color:#1d1d1f} .cs-hero--t4{background:#3a231c;color:#f6f1e6} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]) .cs-hero--t1{background:#1d1d1f} } :root[data-theme=dark] .cs-hero--t1{background:#1d1d1f}</style>
+<style>:root{--bg:#fbfbfd;--fg:#1d1d1f;--nav:rgba(251,251,253,.72);--line:rgba(0,0,0,.12)} html{color-scheme:light dark;background-color:var(--bg)} :root[data-theme=light]{color-scheme:light} @media (prefers-color-scheme:dark){ :root:not([data-theme=light]){--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} } :root[data-theme=dark]{--bg:#000;--fg:#f5f5f7;--nav:rgba(0,0,0,.72);--line:rgba(255,255,255,.16);color-scheme:dark} body{margin:0;background:var(--bg);color:var(--fg)} .hero{background:var(--bg)} nav[aria-label=Primary]{position:sticky;z-index:50;height:52px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)} .cs-hero{background:var(--tone);color:var(--on-tone)} .tone--t1{--tone:#1d1d1f;--on-tone:#f5f5f7} .tone--t2{--tone:#0b5bd0;--on-tone:#fff} .tone--t3{--tone:#c8322b;--on-tone:#fff} .tone--t4{--tone:#f5b83d;--on-tone:#2a1a08}</style>
 <link rel="stylesheet" href="/src/styles/site.css">
+<link rel="stylesheet" href="/src/styles/visuals.css">
+<link rel="stylesheet" href="/src/styles/experience.css">
 <link rel="stylesheet" href="/src/styles/case-study.css">
 <link rel="stylesheet" href="/src/styles/view-transitions.css">
 <script src="/Portfolio/page-bootstrap.js"></script>
@@ -46,34 +48,69 @@
 
 <nav aria-label="Primary">
   <div class="wrap">
-    <a href="../index.html"><b>Arnav Poswal</b></a>
+    <a href="../index.html"><b>Arnav<span class="surname"> Poswal</span></b></a>
     <ul>
       <li><a href="../index.html" data-scroll-target="work">Work</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
       <li><a href="../index.html#about">About</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
+      <li class="theme-item">
+        <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></svg>
+        </button>
+      </li>
     </ul>
   </div>
 </nav>
 
 
-<main class="case-study">
-  <header class="cs-hero cs-hero--t1" style="view-transition-name: orderflow">
+<main class="case-study tone--t1">
+  <header class="cs-hero" style="view-transition-name: orderflow">
     <div class="wrap cs-hero-in">
-      <h1>OrderFlow</h1>
+      <div class="cs-hero-copy">
+        <h1>OrderFlow</h1>
+        <p>When a payment fails, the order undoes itself. Three services, coordinating through Kafka.</p>
+        <div class="panel-links">
+          <a class="panel-main" href="https://github.com/ArnavPoswal15/orderflow-platform" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+      <ol class="rollback" aria-label="How OrderFlow recovers from a failed payment">
+          <li class="n1"><span>Order placed</span></li><li class="n2"><span>Stock reserved</span></li><li class="n3 fail"><span>Payment fails</span></li>
+          <li class="n4 undo"><span>Stock released</span></li><li class="n5 undo"><span>Customer refunded</span></li>
+          <li class="note">Rolled back automatically</li>
+        </ol>
     </div>
   </header>
   <div class="wrap">
-    <p class="case-intro lede">A distributed checkout where order, inventory, and payment each own a database and coordinate through events—not synchronous REST chains.</p>
-    <p class="case-intro stack">Java 21, Spring Boot, Kafka, PostgreSQL, Redis, Flyway, Testcontainers, Next.js storefront, k6</p>
-
-    <section>
-      <h2>Problem</h2>
-      <p>The platform models grocery-style checkout with three bounded contexts: order, inventory, and payment. Each service has its own PostgreSQL database so teams can deploy and fail independently.</p>
-      <p>The hard part is concurrency on a hot SKU: many shoppers can hit checkout at once. The system must never oversell, must not lose events after a commit, and must roll back automatically when payment fails—release stock and refund the customer without manual ops.</p>
+    <section class="case-intro">
+      <p class="lede">A distributed checkout where order, inventory, and payment each own a database and coordinate through events—not synchronous REST chains.</p>
+      <ul class="stack-icons" aria-label="Main tools">
+        <li><img src="../home/skills/java.svg" alt="Java" width="64" height="64" decoding="async"></li>
+        <li><img src="../home/skills/spring-boot.svg" alt="Spring Boot" width="64" height="64" decoding="async"></li>
+        <li><img src="../home/skills/kafka.svg" alt="Kafka" width="64" height="64" decoding="async"></li>
+        <li><img src="../home/skills/postgresql.svg" alt="PostgreSQL" width="64" height="64" decoding="async"></li>
+        <li><img src="../home/skills/redis.svg" alt="Redis" width="64" height="64" decoding="async"></li>
+        <li><img src="../home/skills/nextjs.svg" alt="Next.js" width="64" height="64" decoding="async"></li>
+      </ul>
+      <p class="stack">Java 21, Spring Boot, Kafka, PostgreSQL, Redis, Flyway, Testcontainers, Next.js storefront, k6</p>
     </section>
+  </div>
 
+  <div class="wrap">
+    <section class="split">
+      <h2>Problem.</h2>
+      <div>
+        <p>The platform models grocery-style checkout with three bounded contexts: order, inventory, and payment. Each service has its own PostgreSQL database so teams can deploy and fail independently.</p>
+        <p>The hard part is concurrency on a hot SKU: many shoppers can hit checkout at once. The system must never oversell, must not lose events after a commit, and must roll back automatically when payment fails—release stock and refund the customer without manual ops.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
     <figure class="arch">
       <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var f=document.currentScript.parentElement;if(f)f.classList.add('arch-armed')}</script>
+      <div class="arch-scroll" role="group" aria-label="Diagram" tabindex="0">
       <svg role="img" viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" aria-labelledby="of-arch-title of-arch-desc">
   <title id="of-arch-title">OrderFlow architecture</title>
   <desc id="of-arch-desc">Browser connects to order API over REST and SSE. Order API uses Redis and publishes to Kafka. Three services consume and produce events, each with its own database.</desc>
@@ -130,13 +167,16 @@
   <path class="arch-arrow" style="--i:7" d="M551.07,206.01 L559.91,204.6 L553.48,198.38 Z" fill="currentColor" opacity="0.6"/>
   <path class="arch-edge" style="--i:8" pathLength="1" d="M520,192 L558,332" fill="none" stroke="currentColor" stroke-width="1"/>
   <path class="arch-arrow" style="--i:8" d="M552.57,327.26 L558.52,333.93 L560.29,325.16 Z" fill="currentColor" opacity="0.6"/>
-  <path class="arch-edge arch-edge--fade" style="--i:15;--arch-fade:0.35" d="M690,76 L720,76 L720,192 L530,192" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="5 4"/>
+  <path class="arch-edge arch-edge--fade" style="--i:15;--arch-fade:0.35" d="M625,40 L625,18 L420,18 L420,166" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="5 4"/>
 </svg>
+      </div>
       <figcaption>Choreographed saga: no central orchestrator. Services react to Kafka topics and emit compensation events when a step fails.</figcaption>
     </figure>
+  </div>
 
-    <section class="shots" aria-label="Screenshots">
-      <h2>In the browser</h2>
+  <div class="wrap">
+    <section class="shots">
+      <h2>In the browser.</h2>
       <figure class="shot shot--wide">
         <button class="shot-btn" type="button" aria-label="Open image: storefront" data-full-src="orderflow/storefront.png" data-full-webp="orderflow/storefront.webp">
           <picture><source type="image/webp" srcset="orderflow/storefront-1200w.webp" media="(min-width: 800px)"><source type="image/webp" srcset="orderflow/storefront.webp"><img src="orderflow/storefront.png" width="3006" height="1568" alt="OrderFlow Next.js storefront with product grid and checkout" loading="lazy" decoding="async"></picture>
@@ -144,7 +184,7 @@
         </button>
         <figcaption>Next.js storefront—browse SKUs and start checkout against the order API.</figcaption>
       </figure>
-      <div class="shots-grid shots-grid--pair">
+      <div class="shots-pair">
         <figure class="shot">
         <button class="shot-btn" type="button" aria-label="Open image: order timeline" data-full-src="orderflow/order-timeline.png" data-full-webp="orderflow/order-timeline.webp">
           <picture><source type="image/webp" srcset="orderflow/order-timeline-1200w.webp" media="(min-width: 800px)"><source type="image/webp" srcset="orderflow/order-timeline.webp"><img src="orderflow/order-timeline.png" width="3006" height="1568" alt="Order detail page showing status timeline updated over SSE" loading="lazy" decoding="async"></picture>
@@ -160,7 +200,7 @@
         <figcaption>Flash-sale scenario: many concurrent checkouts against a single unit of stock.</figcaption>
       </figure>
       </div>
-      <div class="shots-grid shots-grid--pair">
+      <div class="shots-pair">
         <figure class="shot">
         <button class="shot-btn" type="button" aria-label="Open image: Kibana dashboard" data-full-src="orderflow/kibana-dashboard.png" data-full-webp="orderflow/kibana-dashboard.webp">
           <picture><source type="image/webp" srcset="orderflow/kibana-dashboard-1200w.webp" media="(min-width: 800px)"><source type="image/webp" srcset="orderflow/kibana-dashboard.webp"><img src="orderflow/kibana-dashboard.png" width="3024" height="1536" alt="Kibana dashboard for OrderFlow metrics and checkout health" loading="lazy" decoding="async"></picture>
@@ -177,7 +217,9 @@
       </figure>
       </div>
     </section>
+  </div>
 
+  <div class="wrap">
     <section class="specs">
       <article class="row">
         <h3>Why Kafka, not sync REST chains</h3>
@@ -192,35 +234,48 @@
         <p>Consumers record <code>eventId</code> and ignore duplicates under at-least-once delivery. Inventory reserves with <code>UPDATE … WHERE available &gt;= qty</code> under row lock so concurrent reservations have a single winner; losers get <code>inventory.rejected</code> and follow the cancellation path.</p>
       </article>
     </section>
+  </div>
 
-    <section class="results">
-      <h2>Proof</h2>
-      <div class="callout">
-        <p class="metric">1 order · 0 overselling</p>
-        <p>k6 fired <strong>50 concurrent checkout attempts</strong> against <strong>1 unit</strong> of stock. Exactly one order confirmed; the rest failed through <code>inventory.rejected</code> and cancellation—not by averaging load, but by racing on one SKU.</p>
-        <p class="note-line">Testcontainers integration tests and nine acceptance scenarios back the happy path and compensation flows in CI.</p>
-      </div>
-    </section>
+  <section class="experience results">
+  <div class="wrap">
+    <h2>Proof.</h2>
+    <dl class="figures">
+      <div><dt>checkouts at the same moment</dt><dd>50</dd></div>
+      <div><dt>unit left in stock</dt><dd>1</dd></div>
+      <div><dt>oversold</dt><dd>0</dd></div>
+    </dl>
+    <p class="experience-body">k6 fired <strong>50 concurrent checkout attempts</strong> against <strong>1 unit</strong> of stock. Exactly one order confirmed; the rest failed through <code>inventory.rejected</code> and cancellation—not by averaging load, but by racing on one SKU.</p>
+    <p class="experience-body note-line">Testcontainers integration tests and nine acceptance scenarios back the happy path and compensation flows in CI.</p>
+    
+  </div>
+</section>
 
-    <section class="retro">
-      <h2>What I’d change next</h2>
+  <div class="wrap">
+    <section class="retro split">
+      <h2>What I’d change next.</h2>
       <ul>
-        <li>Add saga observability—correlation IDs on every event and traces in Kibana—before adding more services.</li>
         <li>Re-evaluate an orchestrated saga if business rules explode; choreography gets hard to reason about in one diagram.</li>
         <li>Run sustained RPS and Kafka lag SLO tests, not only the single-SKU race.</li>
         <li>Harden dead-letter replay tooling and runbooks so ops can recover without reading Java stack traces.</li>
       </ul>
     </section>
+  </div>
 
+  <div class="wrap">
     <section class="next-project" aria-label="Next project">
       <p class="next-label">Next project</p>
       <a class="next-link" href="focusfleet.html">
-        <span class="next-title">FocusFleet</span>
-        <span class="next-desc">Gradio prototype to Next.js—live driver monitoring on Hugging Face.</span>
-        <span class="more">Learn more</span>
+        <span>
+          <span class="next-title">FocusFleet</span>
+          <span class="next-desc">Gradio prototype to Next.js—live driver monitoring on Hugging Face.</span>
+          <span class="more">Learn more</span>
+        </span>
+        <svg class="next-logo" viewBox="0 0 120 120" width="168" height="168" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect width="120" height="120" fill="#0b5bd0" stroke="none"/>
+  <path d="M22 60Q60 18 98 60Q60 102 22 60Z"/><circle cx="60" cy="60" r="13" fill="#fff" stroke="none"/>
+</svg>
       </a>
     </section>
-
   </div>
 </main>
 

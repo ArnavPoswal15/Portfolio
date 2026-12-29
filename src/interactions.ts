@@ -6,10 +6,6 @@ function prefersReducedMotion(): boolean {
   return matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function isFinePointer(): boolean {
-  return matchMedia('(hover: hover) and (pointer: fine)').matches;
-}
-
 function getNav(): HTMLElement | null {
   const nav = document.querySelector('nav[aria-label="Primary"]');
   return nav instanceof HTMLElement ? nav : null;
@@ -64,63 +60,4 @@ export function bindNavChromeToLenis(
       emit({ y: scroll, velocity });
     });
   });
-}
-
-function initMagnetic(): void {
-  if (!isFinePointer() || prefersReducedMotion()) return;
-
-  const targets = document.querySelectorAll<HTMLElement>(
-    '.pill, nav[aria-label="Primary"] ul a',
-  );
-  targets.forEach((el) => {
-    el.classList.add('magnetic');
-    let raf = 0;
-    let tx = 0;
-    let ty = 0;
-    let goalX = 0;
-    let goalY = 0;
-
-    const tick = (): void => {
-      tx += (goalX - tx) * 0.18;
-      ty += (goalY - ty) * 0.18;
-      el.style.transform = `translate(${tx}px, ${ty}px)`;
-      if (Math.hypot(goalX - tx, goalY - ty) > 0.05) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        raf = 0;
-      }
-    };
-
-    const move = (e: PointerEvent): void => {
-      const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const dist = Math.hypot(dx, dy);
-      const radius = Math.max(rect.width, rect.height) * 1.8;
-      if (dist > radius) {
-        goalX = 0;
-        goalY = 0;
-      } else {
-        const pull = 0.22 * (1 - dist / radius);
-        goalX = dx * pull;
-        goalY = dy * pull;
-      }
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', () => {
-      goalX = 0;
-      goalY = 0;
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-  });
-}
-
-/** Home page: magnetic CTAs. Nav chrome is bound from animations (Lenis) or window. */
-export function initInteractions(): void {
-  if (prefersReducedMotion()) return;
-  initMagnetic();
 }

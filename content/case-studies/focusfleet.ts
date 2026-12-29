@@ -8,7 +8,25 @@ export const focusfleetCaseStudy: CaseStudyContent = {
   introLede:
     'Real-time driver fatigue monitoring for fleet-style demos: a webcam feed runs through computer vision, surfaces clear active → warning → drowsy states, and logs sessions for drivers and admins—not a one-off script, but a full web product.',
   stackLine:
-    'Python, FastAPI, Next.js, MediaPipe Face Mesh, OpenCV, optional Keras, SQLite, Docker · <a href="https://github.com/ArnavPoswal15/FocusFleet">GitHub</a> · <a href="https://huggingface.co/spaces/ArnavPoswal15/FocusFleet">live demo</a>',
+    'Python, FastAPI, Next.js, MediaPipe Face Mesh, OpenCV, optional Keras, SQLite, Docker',
+  stackIcons: [
+    { name: 'Python', icon: 'python' },
+    { name: 'FastAPI', icon: 'fastapi' },
+    { name: 'Next.js', icon: 'nextjs' },
+    { name: 'SQLite', icon: 'sql' },
+    { name: 'Docker', icon: 'docker' },
+    { name: 'Hugging Face', icon: 'hugging-face' },
+  ],
+  heroLinks: [
+    {
+      label: 'Live demo',
+      href: 'https://huggingface.co/spaces/ArnavPoswal15/FocusFleet',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/ArnavPoswal15/FocusFleet',
+    },
+  ],
   githubUrl: 'https://github.com/ArnavPoswal15/FocusFleet',
   extraFooterLinks: [
     {
@@ -18,13 +36,13 @@ export const focusfleetCaseStudy: CaseStudyContent = {
   ],
   nextProject: {
     slug: 'fraud-call',
-    title: 'Fraud Call Detection',
+    title: 'Fraud Detection',
     desc: 'XLNet on call transcripts—95% on held-out recordings.',
   },
   sections: [
     {
       type: 'prose',
-      heading: 'Problem',
+      heading: 'Problem.',
       paragraphs: [
         'Drowsiness shows up in the face before it shows up in telematics. A useful system has to react on live video, explain itself on screen, and avoid crying wolf—one blink should not trigger a fleet alert.',
         'I also wanted something you could hand to a recruiter or teammate cold: register, open monitoring, see annotated frames and status, and (for admins) skim session history. That meant growing past a desktop or Gradio prototype into a static Next.js UI, a FastAPI backend, and one shared <code>focusfleet/</code> detection package used everywhere.',
@@ -32,7 +50,7 @@ export const focusfleetCaseStudy: CaseStudyContent = {
     },
     {
       type: 'prose',
-      heading: 'From Gradio to Next.js',
+      heading: 'From Gradio to Next.js.',
       paragraphs: [
         'The project started as a CustomTkinter desktop app and a Gradio Space—fast for tuning MediaPipe thresholds and trying the Keras classifier on uploads. The product path today is different: <strong>Next.js</strong> for login, dashboard, live monitoring, analytics, and admin; <strong>FastAPI</strong> for auth, sessions, and analytics; the same CV core behind both.',
         'Production ships as one Docker container (Hugging Face Space on port 7860): Uvicorn serves the exported Next build and the API on the same origin. Locally, Next dev on port 3000 proxies REST to FastAPI on 8000. Optional <code>web/main.py</code> Gradio entry remains for CV-only experiments without the full stack.',
@@ -46,7 +64,7 @@ export const focusfleetCaseStudy: CaseStudyContent = {
     },
     {
       type: 'gallery',
-      heading: 'In the browser',
+      heading: 'In the browser.',
       rows: [
         {
           shots: [
@@ -99,8 +117,8 @@ export const focusfleetCaseStudy: CaseStudyContent = {
     },
     {
       type: 'results',
-      heading: 'Proof',
-      metric: 'Try it in the browser',
+      heading: 'Try it in the browser.',
+      cta: { label: 'Live demo', href: 'https://huggingface.co/spaces/ArnavPoswal15/FocusFleet' },
       paragraphs: [
         'The public demo runs on a Hugging Face Docker Space—same codebase as <a href="https://github.com/ArnavPoswal15/FocusFleet">GitHub</a>: register as a driver, open monitoring, and watch states change with your camera. Admins get a fleet-oriented overview and log access after sign-in.',
       ],
@@ -109,7 +127,7 @@ export const focusfleetCaseStudy: CaseStudyContent = {
     },
     {
       type: 'retro',
-      heading: 'What I’d change next',
+      heading: 'What I’d change next.',
       items: [
         'Replace placeholder analytics charts with daily aggregates once enough sessions exist in demo data.',
         'Benchmark WebSocket round-trip latency on Space hardware and expand negative testing (glasses, low light, profile angles).',

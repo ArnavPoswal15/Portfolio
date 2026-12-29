@@ -4,9 +4,9 @@ Instructions for AI agents (and humans) working in this codebase. Read this befo
 
 ## What this project is
 
-Static personal portfolio: Vite multi-page app (MPA), TypeScript, GSAP + Lenis on the home page only, GitHub Pages with base path **`/Portfolio/`**.
+Static personal portfolio: Vite multi-page app (MPA), TypeScript, Lenis smooth scroll on the home page only, GitHub Pages with base path **`/Portfolio/`**.
 
-- **Home:** animated scroll, work grid, about, contact.
+- **Home:** Memoji hero, coloured project panels, experience figures, about, contact.
 - **Case studies:** static long-form pages under `work/` with screenshot lightbox.
 
 ## Design direction (Apple-inspired, not a clone)
@@ -16,12 +16,12 @@ Aim for **restrained, editorial polish**—smooth scroll, typography-led layout,
 Techniques this site actually uses (keep the set small):
 
 - **Glass / blur:** sticky nav via `backdrop-filter` (sparingly; it is not free on GPU).
-- **Typography as hero:** large headlines, tight tracking, whitespace, light/dark via `prefers-color-scheme`.
-- **Scroll-linked moments only where they earn it:** hero recedes on scroll; one pinned philosophy paragraph (word dim → bright); wallet stack fan-in; nav hide on fast scroll—not effects on every block.
-- **Wallet work section:** list plus stacked project cards with distinct colorways, not identical cards.
+- **Typography as hero:** large headlines, tight tracking, whitespace, light/dark (see [Theme](#theme)).
+- **Work first:** the first project panel is visible on the opening screen; no pinned or scroll-scrubbed sections before it.
+- **Project panels:** each project owns one colour (`.tone--t1`–`t4` in `tokens.css`) and shows real work: a screenshot, a small diagram, or a result. Page chrome stays neutral so the projects carry the colour.
 - **Easing:** site token `--ease: cubic-bezier(.28,.11,.32,1)` (Apple-adjacent).
 
-Do **not** add frame-sequence canvas scrubbing, 3D hero sections, or new motion layers unless the user explicitly asks. GSAP + Lenis on **home only**; case studies stay static + lightbox.
+Do **not** add frame-sequence canvas scrubbing, 3D hero sections, or new motion layers unless the user explicitly asks. Lenis on **home only**; case studies stay static + lightbox.
 
 **Fonts:** Do not ship SF Pro (licence). Stack uses **Inter** (Google Fonts) + `system-ui` / `-apple-system` so Apple devices still feel native.
 
@@ -34,11 +34,11 @@ When editing [`content/`](content/) or styles, **do not** introduce generic temp
 | All-caps tracked “eyebrow” labels above headings | Existing kickers like “Experience” only where already styled |
 | “01 / 02 / 03” section numbering | Plain headings |
 | “→” on buttons | Apple-style **›** on `.more` links (already in CSS) |
-| Gradient-wash hero decoration, identical SaaS cards | Distinct tile visuals; one motion idea per section max |
-| Fade-slide-up on every section | Hero load + statement pin + one tile gimmick |
+| Gradient-wash hero decoration, identical SaaS cards | Distinct panel visuals; one motion idea per section max |
+| Fade-slide-up on every section | Hero headline reveal + panel-to-case-study transition |
 | Hover lift/glow on every card | Restrained hovers already in CSS |
 
-**Motion budget (home):** hero headline mask on load; hero `.hero-in` scrub; hero headline particle disintegration on pointer (`src/hero-particles.ts`; off for reduced motion, starts only after the intro mask finishes); statement word reveal; wallet stack fan-in, card tilt/gloss, and color veil on navigate; scroll-linked nav hide/show on fast scroll. Case studies: lightbox gestures (drag dismiss, swipe, pinch/double-tap zoom). Primary nav styles are scoped to `nav[aria-label="Primary"]` (footer `case-links` excluded). Do not add another signature animation without removing or replacing one.
+**Motion budget (home):** CSS headline reveal on load (`hero.css`); one signature motion, the opened project panel growing into its case-study hero (`src/panel-transitions.ts`, view transitions); the looping skill icons in About (`src/skills-shelf.ts`, an agreed exception, with a pause button and a still version for reduced motion; a row also holds still while an icon's name label shows); a barely-there screenshot scale on hover; nav hide/show on fast scroll. Case studies: lightbox gestures (drag dismiss, swipe, pinch/double-tap zoom). Primary nav styles are scoped to `nav[aria-label="Primary"]` (footer `case-links` excluded). Do not add another signature animation without removing or replacing one.
 
 **Quality floor:** responsive layout, visible `:focus-visible`, `prefers-reduced-motion` honored (static content, no view transitions), core copy readable if JS fails.
 
@@ -75,8 +75,9 @@ Metrics and project facts should match resume/GitHub, not invented numbers.
 | [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs) | Sharp WebP + 1200w for PNGs **without** `preferPng: true` in case studies; skips/removes WebP for `preferPng` gallery paths; writes `image-manifest.json` |
 | [`src/`](src/) | Runtime TS (animations, scroll, prefetch, lightbox, styles) |
 | [`public/work/`](public/work/) | Case study screenshot PNGs |
+| [`public/home/`](public/home/) | Memoji stickers (transparent WebP), cropped screenshots for the home panels and skill icon tiles (`skills/*.svg`); hand-prepared, not touched by `optimize-images` |
 | [`public/favicon.png`](public/favicon.png), [`public/favicon-32.png`](public/favicon-32.png), [`public/apple-touch-icon.png`](public/apple-touch-icon.png) | Site icons (linked from `templates/partials/head.html`) |
-| [`vite.config.ts`](vite.config.ts) | Main MPA build; `manualChunks` for gsap/lenis |
+| [`vite.config.ts`](vite.config.ts) | Main MPA build; `manualChunks` for lenis |
 | [`vite.bootstrap.config.ts`](vite.bootstrap.config.ts) | Builds scroll IIFE only |
 
 Details for editors: [`content/README.md`](content/README.md). Human setup: [`README.md`](README.md).
@@ -91,7 +92,7 @@ Details for editors: [`content/README.md`](content/README.md). Human setup: [`RE
 
 1. `public/work/<slug>/` assets.
 2. `content/case-studies/<slug>.ts` (+ optional `assets/*.svg`); export from [`content/case-studies/index.ts`](content/case-studies/index.ts).
-3. One entry in `content/work.ts` (`slug`, `href`, `tileVariant`, `viewTransitionName`, etc.).
+3. One entry in `content/work.ts` (`slug`, `href`, `tileVariant`, `logoPath`, `viewTransitionName`, `panel`, etc.).
 4. Regenerate pages. No new nav/footer/lightbox files required.
 
 ### Section types
@@ -113,12 +114,13 @@ Defined in [`content/types.ts`](content/types.ts); rendered in `render-sections.
 
 ## Runtime JavaScript conventions
 
-- **Home entry:** [`src/main.ts`](src/main.ts) — word split, animations, prefetch, copy-email.
+- **Home entry:** [`src/main.ts`](src/main.ts) — panel transitions, smooth scroll, prefetch, copy-email.
 - **Early scroll / view transitions:** [`public/page-bootstrap.js`](public/page-bootstrap.js) from `page-bootstrap.ts` — must stay small and synchronous in `<head>`.
-- **Scroll restore:** [`src/scroll-restore.ts`](src/scroll-restore.ts) — session keys `portfolio:scrollTarget` and `portfolio:workScrollY`; the landing position comes from `yForWorkTitle()` (`#work h2`). `data-work-tile` on wallet cards/list links is used by the wallet and prefetch, and its IDs should match [`content/work.ts`](content/work.ts) slugs.
-- **Animations:** [`src/animations.ts`](src/animations.ts) — dynamic `import()` of gsap/lenis (hero + statement scroll triggers).
-- **Work wallet:** [`src/work-wallet.ts`](src/work-wallet.ts) — list/stack sync, card tilt, veil navigation, touch swipe; imported from [`src/main.ts`](src/main.ts).
-- **Interactions:** [`src/interactions.ts`](src/interactions.ts) — magnetic pill/primary nav links (desktop); nav hide/show via Lenis on home or window scroll on case studies. Scope primary nav with `nav[aria-label="Primary"]`.
+- **Scroll restore:** [`src/scroll-restore.ts`](src/scroll-restore.ts) — session keys `portfolio:scrollTarget` and `portfolio:workScrollY`; the landing position comes from `yForWorkTitle()` (`#work h2`). `data-work-tile` on panel links is used by scroll restore and prefetch, and its IDs should match [`content/work.ts`](content/work.ts) slugs.
+- **Smooth scroll:** [`src/animations.ts`](src/animations.ts) — dynamic `import()` of Lenis, scroll restore wiring, anchor links.
+- **Panel transitions:** [`src/panel-transitions.ts`](src/panel-transitions.ts) — names only the opened panel so it morphs into the case-study hero.
+- **Interactions:** [`src/interactions.ts`](src/interactions.ts) — nav hide/show via Lenis on home or window scroll on case studies. Scope primary nav with `nav[aria-label="Primary"]`.
+- **Skill icons:** [`src/skills-shelf.ts`](src/skills-shelf.ts) — clones each About icon row so it loops, and wires the pause button. Without JS the rows scroll sideways. [`src/skill-labels.ts`](src/skill-labels.ts) shows an icon's name on hover (after 500ms) or tap, styled like a macOS Dock label; the text is the image alt.
 - **Prefetch:** [`src/prefetch.ts`](src/prefetch.ts) — case study hrefs from `content/work.ts`.
 - **Case studies only:** [`src/case-study-lightbox.ts`](src/case-study-lightbox.ts) — keep single shared module.
 
@@ -129,18 +131,24 @@ Do not reintroduce `public/portfolio-page.js` or duplicate selector strings like
 - Design tokens: [`src/styles/tokens.css`](src/styles/tokens.css). Critical paint CSS: [`src/styles/critical-inline.css`](src/styles/critical-inline.css) (injected via template).
 - Home bundle: [`src/styles/index.css`](src/styles/index.css). Case studies: `site.css` + `case-study.css`.
 - View transition duration: [`src/styles/view-transitions.css`](src/styles/view-transitions.css) (0.55s — keep aligned with scroll restore duration in `scroll-restore.ts`).
-- `view-transition-name` on case-study heroes comes from **`content/work.ts`** / case study meta at generate time (not on home wallet cards).
+- `view-transition-name` on case-study heroes comes from **`content/work.ts`** at generate time; the home panel gets the same name on click.
+
+### Theme
+
+- First visit follows the device; the nav button saves `light` or `dark` in `localStorage` (`portfolio:theme`). [`src/theme.ts`](src/theme.ts) is the only authority: `page-bootstrap` calls `applyTheme()` before first paint, and each page entry calls `initThemeToggle()`.
+- Dark-only styles need **both** forms, or they break for visitors without JS or for those whose choice differs from their device: `@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) …}` and `:root[data-theme="dark"] …`. Prefer the colour variables in `tokens.css`, which already handle this.
 
 Respect **`prefers-reduced-motion`**: view transitions disabled in CSS; scroll restore uses immediate scroll when reduced motion is on.
 
 ## Testing and verification
 
-After scroll, template, or bootstrap changes:
+After scroll, theme, template, or bootstrap changes:
 
 ```bash
 npm run build
 npm run preview
 BASE=http://127.0.0.1:4173/Portfolio/ npm run test:scroll
+BASE=http://127.0.0.1:4173/Portfolio/ npm run test:theme
 ```
 
 (`npx playwright install chromium` once.) Default `test:scroll` targets production GitHub Pages if `BASE` is unset.
@@ -173,4 +181,4 @@ When in doubt, read [`content/README.md`](content/README.md) and run a full **`n
 
 ## Reference links (design research)
 
-Lenis + GSAP sync pattern lives in [`src/animations.ts`](src/animations.ts). GSAP 3.13+ plugins are free for commercial use. For deeper Apple-style techniques (canvas sequences, R3F), see Web docs—**out of scope** unless requested.
+For deeper Apple-style techniques (canvas sequences, R3F), see Web docs—**out of scope** unless requested.

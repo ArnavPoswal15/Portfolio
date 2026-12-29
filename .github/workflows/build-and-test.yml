@@ -25,7 +25,7 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Scroll regression against the built site
+      - name: Scroll and theme regression against the built site
         timeout-minutes: 5
         run: |
           npx vite preview --port 4173 --strictPort &
@@ -34,6 +34,7 @@ jobs:
             sleep 1
           done
           BASE=http://localhost:4173/Portfolio/ npm run test:scroll
+          BASE=http://localhost:4173/Portfolio/ npm run test:theme
 
       - if: inputs.upload-pages
         uses: actions/upload-pages-artifact@v3
