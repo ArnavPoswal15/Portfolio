@@ -171,19 +171,23 @@ const scenarios = [
     for (const [path, width] of PAGES.slice(0, 2).flatMap((p) => [320, 375, 480].map((w) => [p, w]))) {
       await page.setViewportSize({ width, height: 640 });
       await visit(page, path);
-      const fits = await page.evaluate(() => {
-        const nav = document.querySelector('nav[aria-label="Primary"]');
-        const name = nav.querySelector('b').getBoundingClientRect();
-        const list = nav.querySelector('ul').getBoundingClientRect();
-        const button = nav.querySelector('.theme-toggle').getBoundingClientRect();
-        return {
-          apart: name.right + 8 <= list.left && name.height < 30,
-          inside: button.right <= innerWidth,
-          noSideScroll: document.documentElement.scrollWidth <= innerWidth,
-          touch: Math.min(button.width, button.height) >= 44,
-        };
-      });
-      check(`${path} bar fits at ${width}px`, fits, { apart: true, inside: true, noSideScroll: true, touch: true });
+      // Fonts differ per device. Verdana is about as wide as Linux's default, so a Mac run catches crowding too.
+      for (const font of ['', 'Verdana, "DejaVu Sans"']) {
+        const fits = await page.evaluate((font) => {
+          const nav = document.querySelector('nav[aria-label="Primary"]');
+          nav.style.fontFamily = font;
+          const name = nav.querySelector('b').getBoundingClientRect();
+          const list = nav.querySelector('ul').getBoundingClientRect();
+          const button = nav.querySelector('.theme-toggle').getBoundingClientRect();
+          return {
+            apart: name.right + 8 <= list.left && name.height < 30,
+            inside: button.right <= innerWidth,
+            noSideScroll: document.documentElement.scrollWidth <= innerWidth,
+            touch: Math.min(button.width, button.height) >= 44,
+          };
+        }, font);
+        check(`${path} bar fits at ${width}px${font && ' in a wide font'}`, fits, { apart: true, inside: true, noSideScroll: true, touch: true });
+      }
     }
     await context.close();
   },
