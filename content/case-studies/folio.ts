@@ -8,7 +8,24 @@ export const folioCaseStudy: CaseStudyContent = {
   introLede:
     'A journal meant to feel like opening a hardbound book—3D cover, drag-to-fold page curls, a pullable bookmark ribbon—where you can type, sketch with pressure-sensitive ink, or dictate. Guest mode keeps everything on-device; Google Sign-In syncs prose, drawings, and spreads across phones and tablets.',
   stackLine:
-    'React 19, TypeScript, Vite, Tailwind CSS, GSAP, Express, Firebase Auth & Firestore, Groq Whisper, Google GenAI · <a href="https://github.com/ArnavPoswal15/FOLIO">GitHub</a> · <a href="https://folio-journal-book.ai.studio/">live app</a>',
+    'React 19, TypeScript, Vite, Tailwind CSS, GSAP, Express, Firebase Auth & Firestore, Groq Whisper, Google GenAI',
+  stackIcons: [
+    { name: 'React', icon: 'react' },
+    { name: 'TypeScript', icon: 'typescript' },
+    { name: 'Tailwind CSS', icon: 'tailwind-css' },
+    { name: 'Node.js', icon: 'nodejs' },
+    { name: 'Firebase', icon: 'firebase' },
+  ],
+  heroLinks: [
+    {
+      label: 'Open the app',
+      href: 'https://folio-journal-book.ai.studio/',
+    },
+    {
+      label: 'GitHub',
+      href: 'https://github.com/ArnavPoswal15/FOLIO',
+    },
+  ],
   githubUrl: 'https://github.com/ArnavPoswal15/FOLIO',
   extraFooterLinks: [
     {
@@ -24,7 +41,7 @@ export const folioCaseStudy: CaseStudyContent = {
   sections: [
     {
       type: 'prose',
-      heading: 'Problem',
+      heading: 'Problem.',
       paragraphs: [
         'Most notes apps look like dashboards. I wanted a journal that rewards slowing down: a hardbound cover you open, spreads you turn by dragging a corner, and paper you can switch between ruled, dotted, or blank—with prose ink, a font picker, and a stylus layer when you want to sketch margins instead of type.',
         'That surface has to coexist with real product plumbing. Entries should work offline as a guest, merge cleanly when you sign in with Google and pick up on another device, export to CSV for backup, and support fast voice dictation without exposing API keys in the browser or letting one user burn through transcription quota.',
@@ -32,7 +49,7 @@ export const folioCaseStudy: CaseStudyContent = {
     },
     {
       type: 'prose',
-      heading: 'Book UX',
+      heading: 'Book UX.',
       paragraphs: [
         '<strong>PageCurlStage</strong> drives the experience: book phases (<code>closed</code> → <code>opening</code> → <code>open</code>), GSAP timelines for the cover and cast shadows, spine-clamped geometry from <code>pageCurlGeometry.ts</code>, and a bookmark ribbon with pull resistance and spring bounce. Desktop shows two-page spreads; portrait mobile uses a single page with a landscape nudge.',
         'Each spread holds typed bodies, serialized stylus strokes per page (<code>leftInk</code> / <code>rightInk</code>), paper style, ink color, and an optional context note. Welcome content explains guest vs cross-device sync; the closed cover shows the journal date before you open.',
@@ -40,7 +57,7 @@ export const folioCaseStudy: CaseStudyContent = {
     },
     {
       type: 'prose',
-      heading: 'Drawing and input',
+      heading: 'Drawing and input.',
       paragraphs: [
         'An ink canvas sits above the ruled sheet: pen, fountain pen, and highlighter with pressure-aware width, stroke and barrel erasers, undo/redo, and a toolbar for brush color and weight. Apple Pencil, touch, and mouse are distinguished via pointer types; palm rejection keeps stylus strokes from triggering page curls unless you explicitly enable finger drawing.',
         'Overflow prose flows onto the next page or continuation spread when a side fills up, so long entries do not fight the fixed sheet height. High-frequency ink and curl updates run through refs where possible so the book does not re-render at 60fps.',
@@ -54,7 +71,7 @@ export const folioCaseStudy: CaseStudyContent = {
     },
     {
       type: 'gallery',
-      heading: 'In the browser',
+      heading: 'In the browser.',
       rows: [
         {
           shots: [
@@ -142,8 +159,8 @@ export const folioCaseStudy: CaseStudyContent = {
     },
     {
       type: 'results',
-      heading: 'Proof',
-      metric: 'Open the live journal',
+      heading: 'Open the live journal.',
+      cta: { label: 'Open the app', href: 'https://folio-journal-book.ai.studio/' },
       paragraphs: [
         'The <a href="https://folio-journal-book.ai.studio/">hosted build</a> matches <a href="https://github.com/ArnavPoswal15/FOLIO">GitHub</a> at <code>v1.1.0</code>: open the cover, sketch or type on a spread, flip pages with the curl or ribbon, and—when signed in—see entries sync across devices while dictation runs through the guarded API. Voice requires Google Sign-In for quotas; guests still get writing, drawing, styling, and CSV export locally.',
       ],
@@ -152,7 +169,7 @@ export const folioCaseStudy: CaseStudyContent = {
     },
     {
       type: 'retro',
-      heading: 'What I’d change next',
+      heading: 'What I’d change next.',
       items: [
         'Back rate limits and daily quotas with Redis or Firestore when running multiple Cloud Run instances—today counters are in-process.',
         'Add collaborative or shared journals only if privacy rules can stay strict; current schema is single-owner by design.',

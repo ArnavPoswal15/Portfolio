@@ -1,7 +1,9 @@
 import { initArchDiagrams } from './arch-diagram';
 import { bindNavChromeToWindow } from './interactions';
 import { bindScrollTargetLinks } from './scroll-restore';
+import { initThemeToggle } from './theme';
 
+initThemeToggle();
 initArchDiagrams();
 bindScrollTargetLinks();
 bindNavChromeToWindow();

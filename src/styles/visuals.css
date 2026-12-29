@@ -1,0 +1,70 @@
+/* What each project shows: shared by the home panels and the case-study heroes. */
+/* Links on a project colour. */
+.panel-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.panel-main{background:var(--on-tone);color:var(--tone);border-radius:980px;padding:10px 20px;font-size:16px;font-weight:500}
+.panel-more{position:relative;z-index:2;color:inherit;font-size:16px;padding:8px 0}
+.panel-more:hover{text-decoration:underline;text-underline-offset:4px}
+.panel-main:focus-visible{outline-offset:3px;border-radius:980px}
+
+.shot-frame{margin:clamp(28px,3.4vw,44px) 0 0 clamp(24px,3.6vw,48px);flex:1;height:clamp(230px,27vw,350px);overflow:hidden;border-radius:14px 0 0}
+.shot-frame img{display:block;height:100%;width:100%;object-fit:cover;object-position:0 0;transform-origin:0 0;transition:transform .6s var(--ease)}
+
+/* OrderFlow: forward along the top, back along the bottom. */
+.rollback{
+  --gap:clamp(96px,11vw,136px);--top:36px;
+  position:relative;list-style:none;padding:0;
+  margin:clamp(36px,4vw,56px) clamp(28px,5vw,72px) clamp(36px,4vw,56px) clamp(28px,3vw,40px);
+  height:calc(var(--gap) + var(--top) + 46px);
+  font-size:clamp(14px,1.35vw,17px);line-height:1.25;letter-spacing:-.015em;
+}
+.rollback::before{
+  content:"";position:absolute;left:6px;right:6px;top:var(--top);height:var(--gap);
+  border:2px solid color-mix(in srgb,var(--on-tone) 32%,transparent);border-left:0;
+  border-radius:0 24px 24px 0;
+}
+.rollback li{position:absolute;width:33%}
+.rollback li::before{
+  content:"";position:absolute;width:14px;height:14px;border-radius:50%;
+  background:var(--on-tone);box-shadow:0 0 0 6px var(--tone);
+}
+.rollback .n1,.rollback .n2,.rollback .n3{top:0}
+.rollback .n1,.rollback .n2,.rollback .n3{height:calc(var(--top) + 8px);display:flex;align-items:flex-end;padding-bottom:24px}
+.rollback .n1::before,.rollback .n2::before,.rollback .n3::before{bottom:0}
+.rollback .n4,.rollback .n5{top:calc(var(--gap) + var(--top) - 5px)}
+.rollback .n4 span,.rollback .n5 span{display:block;padding-top:24px}
+.rollback .n4::before,.rollback .n5::before{top:0}
+.rollback .n1,.rollback .n5{left:0}
+.rollback .n2,.rollback .n4{left:40%}
+.rollback .n3{left:78%;width:auto}
+.rollback .fail{color:#ff8a80}
+.rollback .fail::before{background:#ff5a4f}
+.rollback .undo{color:#7ee2a0}
+.rollback .undo::before{background:#3ddc75}
+.rollback .note::before{content:none}
+.rollback .note{left:0;top:calc(var(--gap) / 2 + var(--top) - 10px);width:auto;color:color-mix(in srgb,var(--on-tone) 66%,transparent)}
+
+/* FocusFleet: eye openness over time. */
+.drawing{display:flex;align-items:flex-end;flex:1;padding:clamp(28px,3.4vw,44px) clamp(24px,3.6vw,48px) clamp(24px,3vw,40px)}
+.drawing svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* Fraud Detection: one bar per test recording, the miss left hollow. */
+.tally{padding:clamp(28px,3.6vw,48px) clamp(24px,5vw,72px) clamp(30px,3.6vw,48px) clamp(24px,3vw,40px);font-size:17px;line-height:1.3;letter-spacing:-.015em}
+.tally-top{display:flex;align-items:center;gap:20px}
+.tally-top strong{font-size:clamp(76px,8.6vw,108px);font-weight:600;letter-spacing:-.06em;line-height:.9}
+.tally-top span{max-width:12.5em;text-wrap:balance}
+.tally-row{margin-top:22px}
+.tally-top+.tally-row{margin-top:30px}
+.tally-row p{display:flex;justify-content:space-between;gap:16px}
+.tally-row p span:first-child{font-weight:600}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,.6vw,7px);margin-top:9px}
+.bars i{height:30px;border-radius:7px;background:var(--on-tone)}
+.bars .miss{background:none;box-shadow:inset 0 0 0 2px var(--on-tone)}
+
+@media (max-width:859px){
+  .tally{padding-left:clamp(24px,3.6vw,48px);padding-right:clamp(24px,3.6vw,48px)}
+}
+@media (max-width:719px){
+  .shot-frame{height:auto;flex:none;aspect-ratio:1.5}
+  .rollback{--top:58px;margin-left:24px;margin-right:24px}
+  .rollback .n1,.rollback .n2,.rollback .n3{width:24%}
+}

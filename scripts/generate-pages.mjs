@@ -2,12 +2,12 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../content/site.ts';
-import { workEntries } from '../content/work.ts';
-import { walletCoverSvg } from '../content/work-wallet-art.ts';
+import { getLinkedWorkEntry, workEntries } from '../content/work.ts';
 import { allCaseStudies } from '../content/case-studies/index.ts';
 import {
   escapeHtml,
   renderCaseStudySections,
+  renderFigures,
   renderNextProject,
 } from './render-sections.mjs';
 
@@ -91,9 +91,15 @@ function renderHomeNav() {
     .map((link) => `<li><a href="${link.href}">${escapeHtml(link.label)}</a></li>`)
     .join('\n      ');
   return apply(readPartial('nav.html'), {
-    NAME_BLOCK: `<b>${escapeHtml(site.name)}</b>`,
+    NAME_BLOCK: renderNavName(),
     NAV_ITEMS: items,
   });
+}
+
+/** The surname is hidden visually on phones (nav.css) so every link fits. */
+function renderNavName() {
+  const [first, ...rest] = site.name.split(' ');
+  return `<b>${escapeHtml(first)}<span class="surname"> ${escapeHtml(rest.join(' '))}</span></b>`;
 }
 
 function renderCaseNav() {
@@ -106,129 +112,148 @@ function renderCaseNav() {
     })
     .join('\n      ');
   return apply(readPartial('nav.html'), {
-    NAME_BLOCK: `<a href="../index.html"><b>${escapeHtml(site.name)}</b></a>`,
+    NAME_BLOCK: `<a href="../index.html">${renderNavName()}</a>`,
     NAV_ITEMS: items,
   });
 }
 
-const NFC_ICON = `<svg class="nfc" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8.5 15.5a5 5 0 0 0 0-7"/><path d="M12 18a9 9 0 0 0 0-12"/><path d="M15.5 20.5a13 13 0 0 0 0-17"/></svg>`;
-
-function renderWorkWallet() {
-  const links = workEntries.filter((entry) => entry.kind === 'link');
-  const listItems = links
-    .map((entry, i) => {
-      return `        <li><a href="${entry.href}" data-work-tile="${entry.slug}" data-i="${i}">
-          <span class="t">${escapeHtml(entry.title)}</span><span class="go more" aria-hidden="true"></span>
-          <span class="s">${escapeHtml(entry.wallet.listLine)}</span></a></li>`;
-    })
-    .join('\n');
-
-  const cards = links
-    .map((entry, i) => {
-      const w = entry.wallet;
-      const tags = w.tags
-        .map((tag) => `<span>${escapeHtml(tag)}</span>`)
-        .join('');
-      const cover = walletCoverSvg[entry.slug] ?? '';
-      return `      <a class="card ${w.colorway}" style="--i:${i}" href="${entry.href}" data-work-tile="${entry.slug}" data-i="${i}"><div class="face">
-        <div class="top">
-          ${NFC_ICON}
-        </div>
-        <div class="body">
-          <div class="info">
-            <p class="desc">${escapeHtml(w.cardDesc)}</p>
-            <div class="tags">${tags}</div>
-          </div>
-          <div class="side">
-            <div class="cover">${cover}</div>
-            <span class="open more">View project</span>
-          </div>
-        </div>
-        <div class="foot">
-          <span class="name">${escapeHtml(entry.title)}</span>
-          <span class="sub">•••• ${w.cardSuffix} · ${escapeHtml(w.categoryLabel)}</span>
-        </div>
-      </div></a>`;
-    })
-    .join('\n');
-
-  return `<div class="work-split">
-    <ul class="work-list" id="list">
-${listItems}
-    </ul>
-    <div class="stack" id="stack">
-${cards}
-    </div>
-  </div>`;
+function renderMemoji(memoji, className, attrs = '') {
+  return `<img class="memoji ${className}" src="${escapeHtml(memoji.src)}" alt="${escapeHtml(memoji.alt)}" width="${memoji.width}" height="${memoji.height}" decoding="async"${attrs}>`;
 }
 
-function renderAboutAccordionBody(row) {
-  if (row.kind === 'skills') {
-    return row.groups
-      .map(
-        (g) => `          <div class="acc-sk">
-            <div class="acc-k">${escapeHtml(g.term)}</div>
-            <div class="acc-chips">${g.chips
-              .map((c) => `<span>${escapeHtml(c)}</span>`)
-              .join('')}</div>
-          </div>`,
-      )
-      .join('\n');
+function renderPanelVisual(visual, { base = '', loading = 'lazy' } = {}) {
+  if (visual.kind === 'image') {
+    return `<div class="shot-frame"><img src="${base}${escapeHtml(visual.src)}" alt="${escapeHtml(visual.alt)}" width="${visual.width}" height="${visual.height}" loading="${loading}" decoding="async"></div>`;
   }
-  if (row.kind === 'experience') {
-    const stats = row.figures
-      .map(
-        (f) => `            <div>
-              <div class="acc-num">${escapeHtml(f.value)}</div>
-              <div class="acc-lab">${escapeHtml(f.caption)}</div>
-            </div>`,
-      )
-      .join('\n');
-    return `          <h3>${escapeHtml(row.headline)}</h3>
-          <div class="acc-stats" aria-label="Selected impact">
-${stats}
+  if (visual.kind === 'rollback') {
+    const item = (text, i, cls = '') =>
+      `<li class="n${i + 1}${cls}"><span>${escapeHtml(text)}</span></li>`;
+    return `<ol class="rollback" aria-label="${escapeHtml(visual.label)}">
+          ${visual.steps.map((t, i) => item(t, i, i === 2 ? ' fail' : '')).join('')}
+          ${visual.undo.map((t, i) => item(t, i + 3, ' undo')).join('')}
+          <li class="note">${escapeHtml(visual.note)}</li>
+        </ol>`;
+  }
+  if (visual.kind === 'drawing') {
+    const svg = readFileSync(join(root, visual.svgPath), 'utf8').trim();
+    return `<div class="drawing" role="img" aria-label="${escapeHtml(visual.alt)}">${svg}</div>`;
+  }
+  const bars = ({ total, missed }) =>
+    Array.from({ length: total }, (_, i) => `<i${i >= total - missed ? ' class="miss"' : ''}></i>`).join('');
+  return `<div class="tally">
+          <p class="tally-top"><strong>${escapeHtml(visual.value)}</strong> <span>${escapeHtml(visual.label)}</span></p>
+          ${visual.rows
+            .map(
+              (row) =>
+                `<div class="tally-row"><p><span>${escapeHtml(row.label)}</span> <span>${escapeHtml(row.result)}</span></p><div class="bars" aria-hidden="true">${bars(row)}</div></div>`,
+            )
+            .join('\n          ')}
+        </div>`;
+}
+
+function renderWorkPanels() {
+  const panels = workEntries
+    .filter((entry) => entry.kind === 'link')
+    .map(({ slug, title, href, tileVariant, panel }) => {
+      return `      <article class="panel panel--${panel.size} tone--${tileVariant}" data-vt="${slug}">
+        <div class="panel-copy">
+          <h3>${escapeHtml(title)}</h3>
+          <p>${escapeHtml(panel.line)}</p>
+          <div class="panel-links">
+            <a class="panel-main" href="${href}" data-work-tile="${slug}">Case study<span class="vh">: ${escapeHtml(title)}</span></a>
+            <a class="panel-more more" href="${escapeHtml(panel.link.href)}" target="_blank" rel="noopener">${escapeHtml(panel.link.label)}<span class="vh"> for ${escapeHtml(title)}</span></a>
           </div>
-          <p>${escapeHtml(row.body)}</p>`;
-  }
-  const figureBlock =
-    row.figureValue != null && row.figureValue !== ''
-      ? `
-          <div class="acc-num">${escapeHtml(row.figureValue)}</div>
-          <div class="acc-lab acc-lab--tight">${escapeHtml(row.figureCaption ?? '')}</div>`
-      : '';
-  return `          <h3>${escapeHtml(row.headline)}</h3>${figureBlock}
-          <p>${escapeHtml(row.body)}</p>`;
+        </div>
+        ${renderPanelVisual(panel.visual)}
+      </article>`;
+    })
+    .join('\n');
+  return `<div class="panels">\n${panels}\n    </div>`;
+}
+
+function renderExperience() {
+  const { heading, headline, figures, body } = site.experience;
+  return `<section class="experience" id="experience">
+  <div class="wrap">
+    <h2>${escapeHtml(heading)}</h2>
+    <p class="lead">${escapeHtml(headline)}</p>
+    ${renderFigures(figures)}
+    <p class="experience-body">${escapeHtml(body)}</p>
+  </div>
+</section>`;
 }
 
 function renderAbout() {
-  const rows = site.about.accordion
-    .map((row) => {
-      const panelId = `acc-${row.id}`;
-      const open = Boolean(row.defaultOpen);
-      return `    <div class="acc-row">
-      <button type="button" class="acc-head" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${panelId}">
-        <span class="acc-name">${escapeHtml(row.name)}</span>
-        <span class="acc-hint">${escapeHtml(row.hint)}</span>
-        <span class="acc-icon" aria-hidden="true"></span>
-      </button>
-      <div class="acc-panel" id="${panelId}" role="region"${open ? '' : ' inert'}>
-        <div class="acc-clip"><div class="acc-body">
-${renderAboutAccordionBody(row)}
-        </div></div>
-      </div>
-    </div>`;
-    })
-    .join('\n\n');
+  const { heading, lead, skills, facts } = site.about;
+  return `<section class="about" id="about">
+  <div class="wrap">
+    <h2>${escapeHtml(heading)}</h2>
+    <p class="about-lead">${escapeHtml(lead)}</p>
+  </div>
+  <div class="shelf" data-shelf>
+${skills
+  .map(
+    (row) => `    <div class="shelf-row">
+      <ul>
+${row
+  .map(
+    (s) =>
+      `        <li><img src="home/skills/${s.icon}.svg" alt="${escapeHtml(s.name)}" width="116" height="116" fetchpriority="low" decoding="async"></li>`,
+  )
+  .join('\n')}
+      </ul>
+    </div>`,
+  )
+  .join('\n')}
+  </div>
+  <div class="wrap">
+    <button class="shelf-toggle" type="button" aria-label="Pause the skill icons" data-shelf-toggle hidden></button>
+    <div class="facts">
+${facts
+  .map(
+    (f) => `      <div>
+        <p class="fact-term">${escapeHtml(f.term)}</p>
+        <h3>${escapeHtml(f.title)}</h3>
+        <p>${escapeHtml(f.body)}</p>
+      </div>`,
+  )
+  .join('\n')}
+    </div>
+  </div>
+</section>`;
+}
 
-  return `<div class="acc">
-${rows}
-  </div>`;
+function renderContact() {
+  const c = site.contact;
+  return `<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    ${renderMemoji(c.memoji, 'contact-memoji', ' loading="lazy"')}
+    <h2>${escapeHtml(c.heading)}</h2>
+    <p class="contact-sub">${escapeHtml(c.sub)}</p>
+
+    <div class="mail-row">
+      <a class="mail" href="mailto:${escapeHtml(c.email)}" data-email="${escapeHtml(c.email)}">${escapeHtml(c.email)}</a>
+      <button class="copy" type="button" id="copyMail" data-copy-label="${escapeHtml(c.copyLabel)}">${escapeHtml(c.copyLabel)}</button>
+    </div>
+
+    <div class="cta">
+${c.socials
+  .map(
+    (s) =>
+      `      <a class="more" href="${escapeHtml(s.href)}" target="_blank" rel="noopener">${escapeHtml(s.label)}</a>`,
+  )
+  .join('\n')}
+      <a class="more" href="${escapeHtml(c.resume.href)}" download="${escapeHtml(c.resume.download)}">${escapeHtml(c.resume.label)}</a>
+    </div>
+  </div>
+</section>`;
 }
 
 function renderHomeMain() {
   return `<main>
 <section class="hero" id="top">
-  <div class="wrap hero-in">
+  <div class="wrap">
+    ${renderMemoji(site.hero.memoji, 'hero-memoji', ' fetchpriority="high"')}
     <h1>
       <span class="line"><span>${escapeHtml(site.hero.lines[0])}</span></span>
       <span class="line muted"><span>${escapeHtml(site.hero.lines[1])}</span></span>
@@ -241,66 +266,19 @@ function renderHomeMain() {
   </div>
 </section>
 
-<section class="statement" aria-label="Philosophy">
-  <div class="wrap">
-    <p data-split>${escapeHtml(site.statement)}</p>
-  </div>
-</section>
-
 <section class="work" id="work">
   <div class="wrap">
     <h2>${escapeHtml(site.workSection.heading)}</h2>
     <p class="lead">${escapeHtml(site.workSection.lead)}</p>
-    ${renderWorkWallet()}
+    ${renderWorkPanels()}
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="wrap">
-    ${
-      site.about.portrait
-        ? `<div class="about-intro">
-      <img
-        class="about-portrait"
-        src="${escapeHtml(site.about.portrait.src)}"
-        alt="${escapeHtml(site.about.portrait.alt)}"
-        width="${site.about.portrait.width}"
-        height="${site.about.portrait.height}"
-        loading="lazy"
-        decoding="async"
-      />
-      <h2>${escapeHtml(site.about.heading)}</h2>
-    </div>`
-        : `<h2>${escapeHtml(site.about.heading)}</h2>`
-    }
-    ${renderAbout()}
-  </div>
-</section>
+${renderExperience()}
 
-<section class="contact" id="contact">
-  <div class="wrap contact-inner">
-    <h2>${escapeHtml(site.contact.heading)}</h2>
-    <p class="contact-sub">${escapeHtml(site.contact.sub)}</p>
+${renderAbout()}
 
-    <div class="mail-row">
-      <a class="mail" href="mailto:${escapeHtml(site.contact.email)}" data-email="${escapeHtml(site.contact.email)}">${escapeHtml(site.contact.email)}</a>
-      <button class="copy" type="button" id="copyMail" data-copy-label="${escapeHtml(site.contact.copyLabel)}">${escapeHtml(site.contact.copyLabel)}</button>
-    </div>
-
-    <div class="cta">
-${site.contact.socials
-  .map((s) => {
-    const external = s.external !== false && /^https?:\/\//.test(s.href);
-    const target = external ? ' target="_blank" rel="noopener"' : '';
-    const download = s.download
-      ? ` download="${escapeHtml(s.download)}"`
-      : '';
-    return `      <a class="more" href="${escapeHtml(s.href)}"${target}${download}>${escapeHtml(s.label)}</a>`;
-  })
-  .join('\n')}
-    </div>
-  </div>
-</section>
+${renderContact()}
 </main>`;
 }
 
@@ -338,25 +316,55 @@ function viewTransitionNameForCaseStudy(slug) {
 // Case study intro lede is first paragraph of Problem section - already in sections; duplicate stack line only at top
 function renderCaseStudyMain(study) {
   const sectionsHtml = renderCaseStudySections(study.sections);
-  const nextHtml = renderNextProject(study.nextProject);
-  const heroClass = `cs-hero--${tileVariantForCaseStudy(study.slug)}`;
+  const nextHtml = renderNextProject(
+    study.nextProject,
+    getLinkedWorkEntry(study.nextProject.slug).logoPath,
+  );
+  const heroClass = `tone--${tileVariantForCaseStudy(study.slug)}`;
   const vtName = viewTransitionNameForCaseStudy(study.slug);
+  const { panel } = getLinkedWorkEntry(study.slug);
   const vtAttr = vtName ? ` style="view-transition-name: ${vtName}"` : '';
 
-  return `<main class="case-study">
-  <header class="cs-hero ${heroClass}"${vtAttr}>
+  const heroLinks = study.heroLinks
+    .map(
+      (link, i) =>
+        `<a class="${i === 0 ? 'panel-main' : 'panel-more more'}" href="${escapeHtml(link.href)}" target="_blank" rel="noopener">${escapeHtml(link.label)}</a>`,
+    )
+    .join('\n          ');
+  const stackIcons = study.stackIcons
+    .map(
+      (s) =>
+        `<li><img src="../home/skills/${s.icon}.svg" alt="${escapeHtml(s.name)}" width="64" height="64" decoding="async"></li>`,
+    )
+    .join('\n        ');
+
+  return `<main class="case-study ${heroClass}">
+  <header class="cs-hero"${vtAttr}>
     <div class="wrap cs-hero-in">
-      <h1>${escapeHtml(study.title)}</h1>
+      <div class="cs-hero-copy">
+        <h1>${escapeHtml(study.title)}</h1>
+        <p>${escapeHtml(panel.line)}</p>
+        <div class="panel-links">
+          ${heroLinks}
+        </div>
+      </div>
+      ${renderPanelVisual(panel.visual, { base: '../', loading: 'eager' })}
     </div>
   </header>
   <div class="wrap">
-    <p class="case-intro lede">${study.introLede}</p>
-    <p class="case-intro stack">${study.stackLine}</p>
+    <section class="case-intro">
+      <p class="lede">${study.introLede}</p>
+      <ul class="stack-icons" aria-label="Main tools">
+        ${stackIcons}
+      </ul>
+      <p class="stack">${study.stackLine}</p>
+    </section>
+  </div>
 
-    ${sectionsHtml}
+  ${sectionsHtml}
 
+  <div class="wrap">
     ${nextHtml}
-
   </div>
 </main>`;
 }
@@ -410,6 +418,8 @@ ${readPartial('footer-meta.html')
       type: 'article',
       stylesheets: [
         '/src/styles/site.css',
+        '/src/styles/visuals.css',
+        '/src/styles/experience.css',
         '/src/styles/case-study.css',
         '/src/styles/view-transitions.css',
       ],

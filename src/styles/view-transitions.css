@@ -15,7 +15,8 @@
 
 ::view-transition-group(orderflow),
 ::view-transition-group(focusfleet),
-::view-transition-group(fraud-call) {
+::view-transition-group(fraud-call),
+::view-transition-group(folio) {
   animation-duration: 0.55s;
   animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
   overflow: clip;
@@ -26,7 +27,9 @@
 ::view-transition-old(focusfleet),
 ::view-transition-new(focusfleet),
 ::view-transition-old(fraud-call),
-::view-transition-new(fraud-call) {
+::view-transition-new(fraud-call),
+::view-transition-old(folio),
+::view-transition-new(folio) {
   mix-blend-mode: normal;
   height: 100%;
   object-fit: cover;
@@ -35,6 +38,18 @@
 
 ::view-transition-image-pair(orderflow),
 ::view-transition-image-pair(focusfleet),
-::view-transition-image-pair(fraud-call) {
+::view-transition-image-pair(fraud-call),
+::view-transition-image-pair(folio) {
   isolation: isolate;
+}
+
+/* Light/dark switch (src/theme.ts): one quick page-wide fade, with no separately moving pieces. */
+html.theme-switching * {
+  view-transition-name: none !important;
+}
+
+html.theme-switching::view-transition-group(*),
+html.theme-switching::view-transition-old(*),
+html.theme-switching::view-transition-new(*) {
+  animation-duration: 0.25s;
 }

@@ -11,9 +11,28 @@ nav[aria-label="Primary"].nav--hidden{transform:translateY(calc(-100% - env(safe
 nav[aria-label="Primary"] .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 nav[aria-label="Primary"] b{font-weight:600;font-size:15px;letter-spacing:-.02em}
 nav[aria-label="Primary"] ul{display:flex;gap:clamp(16px,3vw,32px);list-style:none;margin:0;padding:0;font-size:13px;color:var(--fg2)}
-nav[aria-label="Primary"] ul a{transition:color .3s var(--ease),transform .35s var(--ease)}
+nav[aria-label="Primary"] ul a{transition:color .3s var(--ease)}
 nav[aria-label="Primary"] ul a:hover{color:var(--fg)}
-.magnetic{will-change:transform}
+/* Light/dark switch. page-bootstrap.js sets data-theme, so without JS it stays hidden. */
+nav[aria-label="Primary"] ul{align-items:center}
+.theme-item{display:none}
+:root[data-theme] .theme-item{display:block;margin:0 -12px 0 calc(clamp(16px,3vw,32px)/-2)}
+.theme-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--fg2);cursor:pointer;transition:color .3s var(--ease)}
+.theme-toggle:hover{color:var(--fg)}
+.theme-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="light"] .icon-sun,:root[data-theme="dark"] .icon-moon{display:none}
+/* Four links and the full name do not fit on phones; screen readers still get the whole name. */
+@media (max-width:479px){
+  nav[aria-label="Primary"] .surname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:374px){
+  nav[aria-label="Primary"] b{white-space:nowrap;font-size:14px}
+  nav[aria-label="Primary"] ul{gap:12px;font-size:12px}
+  :root[data-theme] .theme-item{margin-left:-12px}
+}
+/* Never hide the bar from someone tabbing through it. */
+nav[aria-label="Primary"].nav--hidden:has(:focus-visible){transform:none}
 @media (prefers-reduced-motion:reduce){
   nav[aria-label="Primary"]{transition:none}
   nav[aria-label="Primary"].nav--hidden{transform:none}

@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site — Vite, TypeScript, GSAP + Lenis on the home page. Case studies are static HTML with a lightbox.
+Personal site — Vite, TypeScript, Lenis on the home page. Case studies are static HTML with a lightbox.
 
 **Live:** [arnavposwal15.github.io/Portfolio](https://arnavposwal15.github.io/Portfolio/)
 
@@ -29,6 +29,13 @@ Do not edit `index.html` or `work/*.html` by hand — they are generated.
 ```bash
 npm run build
 npm run preview
+```
+
+With the preview running, check scrolling and the light/dark switch:
+
+```bash
+BASE=http://localhost:4173/Portfolio/ npm run test:scroll
+BASE=http://localhost:4173/Portfolio/ npm run test:theme
 ```
 
 Output is `dist/`. GitHub Pages deploys via Actions on push to **`master`** ([workflow](.github/workflows/deploy-pages.yml)). Pages source: **GitHub Actions**.

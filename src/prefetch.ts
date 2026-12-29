@@ -5,6 +5,8 @@ const prefetched = new Set<string>();
 /** Paths are relative to `import.meta.env.BASE_URL` (e.g. `/Portfolio/` on GitHub Pages). */
 const CASE_STUDY_STYLES = [
   'src/styles/site.css',
+  'src/styles/visuals.css',
+  'src/styles/experience.css',
   'src/styles/case-study.css',
   'src/styles/view-transitions.css',
 ].map((path) => `${import.meta.env.BASE_URL}${path}`);
@@ -36,9 +38,7 @@ export function initPrefetch(): void {
   const hrefs = new Set(caseStudyPrefetchHrefs());
 
   document
-    .querySelectorAll<HTMLAnchorElement>(
-      '.work a.card[href], .work-list a[data-work-tile]',
-    )
+    .querySelectorAll<HTMLAnchorElement>('.work a[data-work-tile]')
     .forEach((link) => {
       const href = link.getAttribute('href');
       if (!href) return;
