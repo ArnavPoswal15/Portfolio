@@ -29,7 +29,7 @@ function cssBeforeModuleScripts(): Plugin {
 }
 
 export default defineConfig({
-  base: '/Portfolio/',
+  base: '/',
   root: '.',
   plugins: [cssBeforeModuleScripts()],
   build: {

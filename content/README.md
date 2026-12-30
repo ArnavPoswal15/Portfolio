@@ -30,6 +30,10 @@ Each case study also sets `heroLinks` (the first is the filled button) and `stac
 
 Gallery shots live under `public/work/<slug>/`. Run `npm run optimize:images` (part of `prebuild`) to refresh WebP variants in `image-manifest.json` for shots without `preferPng`; `preferPng: true` shots stay PNG-only.
 
+## Cloudflare Web Analytics
+
+Set `cloudflareAnalyticsToken` in [`site.ts`](site.ts) to the token from Cloudflare > Web Analytics (the `token` value in its snippet). Page generation then adds the beacon script to every page. An empty or invalid token omits it.
+
 ## Microsoft Clarity
 
 Set optional `clarityProjectId` in [`site.ts`](site.ts). At page generation, `scripts/generate-pages.mjs` injects the snippet from [`templates/partials/clarity.html`](../templates/partials/clarity.html) into the head partial when the ID is non-empty and alphanumeric. Override at build time with a non-empty `CLARITY_PROJECT_ID` env var (e.g. GitHub Actions secret). Invalid or empty IDs omit the script entirely.

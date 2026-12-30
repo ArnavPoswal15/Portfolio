@@ -4,7 +4,7 @@ Instructions for AI agents (and humans) working in this codebase. Read this befo
 
 ## What this project is
 
-Static personal portfolio: Vite multi-page app (MPA), TypeScript, Lenis smooth scroll on the home page only, GitHub Pages with base path **`/Portfolio/`**.
+Static personal portfolio: Vite multi-page app (MPA), TypeScript, Lenis smooth scroll on the home page only, GitHub Pages on **arnavposwal.com** with base path **`/`**.
 
 - **Home:** Memoji hero, coloured project panels, experience figures, about, contact.
 - **Case studies:** static long-form pages under `work/` with screenshot lightbox.
@@ -147,8 +147,8 @@ After scroll, theme, template, or bootstrap changes:
 ```bash
 npm run build
 npm run preview
-BASE=http://127.0.0.1:4173/Portfolio/ npm run test:scroll
-BASE=http://127.0.0.1:4173/Portfolio/ npm run test:theme
+BASE=http://127.0.0.1:4173/ npm run test:scroll
+BASE=http://127.0.0.1:4173/ npm run test:theme
 ```
 
 (`npx playwright install chromium` once.) Default `test:scroll` targets production GitHub Pages if `BASE` is unset.
@@ -158,7 +158,7 @@ Always ensure **`npm run build`** ends with **`verify-build: OK`**.
 ## Git and deploy
 
 - Commit generated HTML, `public/page-bootstrap.js`, work PNGs, any generated WebP/manifest entries, and `image-manifest.json` so GitHub Pages CI/deploy does not require extra local steps.
-- Deploy artifact: **`dist/`** with base `/Portfolio/`.
+- Deploy artifact: **`dist/`** with base `/`.
 - Use conventional commits when asked to commit (`feat:`, `fix:`, `docs:`, `chore:`, etc.).
 
 ## Common mistakes to avoid

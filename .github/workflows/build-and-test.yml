@@ -30,11 +30,11 @@ jobs:
         run: |
           npx vite preview --port 4173 --strictPort &
           for i in $(seq 1 30); do
-            curl -sf http://localhost:4173/Portfolio/ > /dev/null && break
+            curl -sf http://localhost:4173/ > /dev/null && break
             sleep 1
           done
-          BASE=http://localhost:4173/Portfolio/ npm run test:scroll
-          BASE=http://localhost:4173/Portfolio/ npm run test:theme
+          BASE=http://localhost:4173/ npm run test:scroll
+          BASE=http://localhost:4173/ npm run test:theme
 
       - if: inputs.upload-pages
         uses: actions/upload-pages-artifact@v3

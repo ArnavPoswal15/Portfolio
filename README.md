@@ -2,7 +2,7 @@
 
 Personal site — Vite, TypeScript, Lenis on the home page. Case studies are static HTML with a lightbox.
 
-**Live:** [arnavposwal15.github.io/Portfolio](https://arnavposwal15.github.io/Portfolio/)
+**Live:** [arnavposwal.com](https://arnavposwal.com/)
 
 ## Run locally
 
@@ -12,7 +12,7 @@ npm run dev
 ```
 
 
-Open the URL Vite prints (base path `/Portfolio/`).
+Open the URL Vite prints (base path `/`).
 
 ## Change copy
 
@@ -34,8 +34,8 @@ npm run preview
 With the preview running, check scrolling and the light/dark switch:
 
 ```bash
-BASE=http://localhost:4173/Portfolio/ npm run test:scroll
-BASE=http://localhost:4173/Portfolio/ npm run test:theme
+BASE=http://localhost:4173/ npm run test:scroll
+BASE=http://localhost:4173/ npm run test:theme
 ```
 
 Output is `dist/`. GitHub Pages deploys via Actions on push to **`master`** ([workflow](.github/workflows/deploy-pages.yml)). Pages source: **GitHub Actions**.

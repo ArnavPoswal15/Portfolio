@@ -4,14 +4,14 @@
  *
  * Usage:
  *   npm run preview
- *   BASE=http://localhost:4173/Portfolio/ npm run test:scroll
+ *   BASE=http://localhost:4173/ npm run test:scroll
  *
- * Default BASE targets live GitHub Pages. Every step has a timeout and the whole
+ * Default BASE targets the live site. Every step has a timeout and the whole
  * run is capped, so it fails fast instead of hanging.
  */
 import { chromium } from 'playwright';
 
-const BASE = process.env.BASE ?? 'https://arnavposwal15.github.io/Portfolio/';
+const BASE = process.env.BASE ?? 'https://arnavposwal.com/';
 const NAV_OFFSET = 52;
 /** Must match `yForWorkTitle()` in src/scroll-restore.ts (nav offset plus 24px of breathing room). */
 const EXPECTED_HEADING_TOP = NAV_OFFSET + 24;
