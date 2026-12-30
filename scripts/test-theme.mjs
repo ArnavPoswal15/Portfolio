@@ -3,11 +3,11 @@
  *
  * Usage:
  *   npm run preview
- *   BASE=http://localhost:4173/Portfolio/ npm run test:theme
+ *   BASE=http://localhost:4173/ npm run test:theme
  */
 import { chromium } from 'playwright';
 
-const BASE = process.env.BASE ?? 'http://localhost:4173/Portfolio/';
+const BASE = process.env.BASE ?? 'http://localhost:4173/';
 const KEY = 'portfolio:theme';
 const BG = { light: 'rgb(251, 251, 253)', dark: 'rgb(0, 0, 0)' };
 const PAGES = ['index.html', ...['orderflow', 'focusfleet', 'fraud-call', 'folio'].map((s) => `work/${s}.html`)];

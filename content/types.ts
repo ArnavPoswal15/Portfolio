@@ -46,6 +46,8 @@ export type SiteConfig = {
   footer: { copyright: string; tagline: string };
   /** Microsoft Clarity project ID (Setup → Get tracking code). Omit or leave empty to disable. */
   clarityProjectId?: string;
+  /** Cloudflare Web Analytics token. Omit or leave empty to disable. */
+  cloudflareAnalyticsToken?: string;
 };
 
 export type WorkTileVariant = 't1' | 't2' | 't3' | 't4';

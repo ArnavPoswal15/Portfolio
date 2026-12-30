@@ -15,7 +15,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
 
 /** Must match `base` in vite.config.ts */
-const SITE_BASE = '/Portfolio/';
+const SITE_BASE = '/';
 const FAVICON_V = '?v=4';
 
 function readPartial(name) {
@@ -44,6 +44,14 @@ function renderClarityScript() {
     return '';
   }
   return apply(readPartial('clarity.html'), { CLARITY_PROJECT_ID: id });
+}
+
+function renderCloudflareAnalytics() {
+  const token = (site.cloudflareAnalyticsToken ?? '').trim();
+  if (!/^[a-f0-9]+$/i.test(token)) {
+    return '';
+  }
+  return `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${token}"}'></script>`;
 }
 
 /** Open Graph, Twitter card and canonical tags. `pagePath` is relative to the site root ('' for home). */
@@ -83,6 +91,7 @@ function renderHead({ title, description, stylesheets, pagePath = '', type = 'we
     CRITICAL_CSS: `<style>${critical}</style>`,
     STYLESHEETS: sheets,
     CLARITY_SCRIPT: renderClarityScript(),
+    CLOUDFLARE_ANALYTICS: renderCloudflareAnalytics(),
   });
 }
 

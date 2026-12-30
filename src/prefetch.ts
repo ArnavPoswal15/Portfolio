@@ -2,7 +2,7 @@ import { caseStudyPrefetchHrefs } from '../content/work.ts';
 
 const prefetched = new Set<string>();
 
-/** Paths are relative to `import.meta.env.BASE_URL` (e.g. `/Portfolio/` on GitHub Pages). */
+/** Paths are relative to `import.meta.env.BASE_URL` (`/` on the custom domain). */
 const CASE_STUDY_STYLES = [
   'src/styles/site.css',
   'src/styles/visuals.css',

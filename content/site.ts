@@ -2,7 +2,7 @@ import type { SiteConfig } from './types';
 
 export const site: SiteConfig = {
   name: 'Arnav Poswal',
-  url: 'https://arnavposwal15.github.io/Portfolio/',
+  url: 'https://arnavposwal.com/',
   ogImage: {
     path: 'og.png',
     alt: 'Arnav Poswal: Thoughtful software. Obsessively crafted.',
@@ -124,4 +124,6 @@ export const site: SiteConfig = {
     tagline: 'Designed and built by hand.',
   },
   clarityProjectId: 'z89s67wejb',
+  // Public token from Cloudflare > Web Analytics. Empty means no script.
+  cloudflareAnalyticsToken: '',
 };
