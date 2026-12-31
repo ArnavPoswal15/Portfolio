@@ -2,18 +2,18 @@
   <title id="folio-arch-title">Folio client and sync</title>
   <desc id="folio-arch-desc">React client stores guest spreads and ink in localStorage, syncs signed-in spreads to Firestore across devices, and sends audio to Express for Groq Whisper transcription with Gemini fallback behind Firebase Auth.</desc>
   <g class="arch-node" style="--i:0">
-    <rect x="24" y="120" width="148" height="96" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <text x="98" y="158" text-anchor="middle" font-size="13" fill="currentColor" font-family="system-ui,sans-serif">React + GSAP</text>
-    <text x="98" y="178" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65" font-family="system-ui,sans-serif">curl · ink · sync</text>
+    <rect x="24" y="128" width="148" height="96" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="98" y="166" text-anchor="middle" font-size="13" fill="currentColor" font-family="system-ui,sans-serif">React + GSAP</text>
+    <text x="98" y="186" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65" font-family="system-ui,sans-serif">curl · ink · sync</text>
   </g>
   <g class="arch-node" style="--i:2">
     <rect x="220" y="48" width="120" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
     <text x="280" y="80" text-anchor="middle" font-size="11" fill="currentColor" font-family="system-ui,sans-serif">localStorage</text>
   </g>
   <g class="arch-node" style="--i:3">
-    <rect x="220" y="168" width="168" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <text x="304" y="200" text-anchor="middle" font-size="12" fill="currentColor" font-family="system-ui,sans-serif">Firebase Auth</text>
-    <text x="304" y="218" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65" font-family="system-ui,sans-serif">Google Sign-In</text>
+    <rect x="220" y="140" width="168" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="304" y="172" text-anchor="middle" font-size="12" fill="currentColor" font-family="system-ui,sans-serif">Firebase Auth</text>
+    <text x="304" y="190" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65" font-family="system-ui,sans-serif">Google Sign-In</text>
   </g>
   <g class="arch-node" style="--i:5">
     <rect x="220" y="268" width="168" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -29,14 +29,12 @@
     <text x="742" y="168" text-anchor="middle" font-size="12" fill="currentColor" font-family="system-ui,sans-serif">Groq · Gemini</text>
     <text x="742" y="188" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.65" font-family="system-ui,sans-serif">Whisper STT</text>
   </g>
-  <path d="M172 168 H220" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" marker-end="url(#arrow)"/>
-  <path d="M172 140 H200 V76 H220" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
-  <path d="M304 240 V268" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
-  <path d="M388 176 H440" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" marker-end="url(#arrow)"/>
-  <path d="M608 176 H668" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45" marker-end="url(#arrow)"/>
-  <defs>
-    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 Z" fill="currentColor" opacity="0.55"/>
-    </marker>
-  </defs>
+  <path class="arch-edge" style="--i:1" pathLength="1" data-flow d="M172,176 L218,176" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path class="arch-arrow" style="--i:1" d="M210.8,180.8 L220.4,176 L210.8,171.2 Z" fill="currentColor" opacity="0.6"/>
+  <path class="arch-edge" style="--i:1" pathLength="1" data-flow d="M172,148 L196,148 L196,76 L218,76" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path class="arch-edge" style="--i:4" pathLength="1" data-flow d="M304,212 L304,266" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path class="arch-edge" style="--i:6" pathLength="1" data-flow d="M388,176 L438,176" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path class="arch-arrow" style="--i:6" d="M430.8,180.8 L440.4,176 L430.8,171.2 Z" fill="currentColor" opacity="0.6"/>
+  <path class="arch-edge" style="--i:8" pathLength="1" data-flow d="M608,176 L666,176" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path class="arch-arrow" style="--i:8" d="M658.8,180.8 L668.4,176 L658.8,171.2 Z" fill="currentColor" opacity="0.6"/>
 </svg>
