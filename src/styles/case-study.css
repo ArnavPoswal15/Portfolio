@@ -53,6 +53,15 @@ figure.arch svg{display:block;width:100%;min-width:640px;height:auto}
 figure.arch text[opacity]{opacity:.8}
 figure.arch figcaption{margin-top:clamp(20px,3vw,36px);font-size:17px;line-height:1.42;max-width:66ch}
 figure.arch .arch-edge{vector-effect:none}
+/* Dots along the connectors, added by src/arch-diagram.ts once the diagram has drawn in. */
+.arch-flow{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-dasharray:0 48;opacity:0}
+figure.arch.is-in .arch-flow{opacity:1;transition:opacity .4s var(--ease) 1.5s;animation:arch-flow 1.2s linear infinite}
+figure.arch.is-paused .arch-flow{animation-play-state:paused}
+@keyframes arch-flow{to{stroke-dashoffset:-48}}
+.arch-toggle{display:grid;place-items:center;width:44px;height:44px;margin:16px 0 0 auto;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,currentColor 14%,transparent);color:inherit;cursor:pointer}
+.arch-toggle:focus-visible{outline:2px solid var(--on-tone);outline-offset:3px}
+.arch-toggle::before{content:"";width:11px;height:13px;background:linear-gradient(90deg,currentColor 36%,transparent 36% 64%,currentColor 64%)}
+figure.arch.is-paused .arch-toggle::before{width:12px;margin-left:3px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
 @media (prefers-reduced-motion:no-preference){
   figure.arch.arch-armed .arch-node,
   figure.arch.arch-armed .arch-arrow{opacity:0}

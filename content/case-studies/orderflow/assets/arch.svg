@@ -43,16 +43,16 @@
     <ellipse cx="625" cy="386" rx="36" ry="18" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <text x="625" y="390" text-anchor="middle" font-size="10" fill="currentColor" font-family="system-ui,sans-serif">payments DB</text>
   </g>
-  <path class="arch-edge" style="--i:1" pathLength="1" d="M120,188 L158,188" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path class="arch-edge" style="--i:1" pathLength="1" data-flow d="M120,188 L158,188" fill="none" stroke="currentColor" stroke-width="1.2"/>
   <path class="arch-arrow" style="--i:1" d="M150.8,192.8 L160.4,188 L150.8,183.2 Z" fill="currentColor" opacity="0.6"/>
-  <path class="arch-edge arch-edge--fade" style="--i:3;--arch-fade:0.5" d="M204,140 L204,94" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-  <path class="arch-edge" style="--i:4" pathLength="1" d="M280,180 L318,192" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path class="arch-edge arch-edge--fade" style="--i:3;--arch-fade:0.5" data-flow d="M204,140 L204,94" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+  <path class="arch-edge" style="--i:4" pathLength="1" data-flow d="M280,180 L318,192" fill="none" stroke="currentColor" stroke-width="1.2"/>
   <path class="arch-arrow" style="--i:4" d="M309.69,194.41 L320.29,192.72 L312.58,185.25 Z" fill="currentColor" opacity="0.6"/>
-  <path class="arch-edge" style="--i:6" pathLength="1" d="M520,192 L558,76" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path class="arch-edge" style="--i:6" pathLength="1" data-flow d="M520,192 L558,76" fill="none" stroke="currentColor" stroke-width="1"/>
   <path class="arch-arrow" style="--i:6" d="M559.93,82.95 L558.62,74.1 L552.33,80.46 Z" fill="currentColor" opacity="0.6"/>
-  <path class="arch-edge" style="--i:7" pathLength="1" d="M520,192 L558,204" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path class="arch-edge" style="--i:7" pathLength="1" data-flow d="M520,192 L558,204" fill="none" stroke="currentColor" stroke-width="1"/>
   <path class="arch-arrow" style="--i:7" d="M551.07,206.01 L559.91,204.6 L553.48,198.38 Z" fill="currentColor" opacity="0.6"/>
-  <path class="arch-edge" style="--i:8" pathLength="1" d="M520,192 L558,332" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path class="arch-edge" style="--i:8" pathLength="1" data-flow d="M520,192 L558,332" fill="none" stroke="currentColor" stroke-width="1"/>
   <path class="arch-arrow" style="--i:8" d="M552.57,327.26 L558.52,333.93 L560.29,325.16 Z" fill="currentColor" opacity="0.6"/>
-  <path class="arch-edge arch-edge--fade" style="--i:15;--arch-fade:0.35" d="M625,40 L625,18 L420,18 L420,166" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="5 4"/>
+  <path class="arch-edge arch-edge--fade" style="--i:15;--arch-fade:0.35" data-flow d="M625,40 L625,18 L420,18 L420,166" fill="none" stroke="currentColor" stroke-width="1" opacity="0.35" stroke-dasharray="5 4"/>
 </svg>
